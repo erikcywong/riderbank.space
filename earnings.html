@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Earnings Calculator — ZEBIKE</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/i18n.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="bolt">⚡</span> ZEBIKE</a>
+    <div class="nav-links">
+      <div class="nav-item">
+        <span class="nav-label"><span class="en">Riders</span><span class="zh">騎手方案</span></span>
+        <div class="dropdown">
+          <a href="plans.html"><span class="en">Ride-to-Own Plans</span><span class="zh">租後購方案</span><span class="dd-sub"><span class="en">24 months, own it at the end</span><span class="zh">24個月期滿擁有</span></span></a>
+          <a href="apply.html"><span class="en">Join &amp; Pre-Check</span><span class="zh">加入及預審</span><span class="dd-sub"><span class="en">2-minute RideScore</span><span class="zh">2 分鐘 RideScore 預審</span></span></a>
+          <a href="earnings.html" class="on"><span class="en">Earnings Calculator</span><span class="zh">收入計算器</span><span class="dd-sub"><span class="en">See your real net hourly pay</span><span class="zh">計算真實淨時薪</span></span></a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label"><span class="en">How it works</span><span class="zh">營運詳情</span></span>
+        <div class="dropdown">
+          <a href="operations.html"><span class="en">Operations &amp; Support</span><span class="zh">營運與支援</span><span class="dd-sub"><span class="en">Onboarding, payments, maintenance</span><span class="zh">申請流程、付款、維修</span></span></a>
+          <a href="business.html"><span class="en">Business Model</span><span class="zh">商業模式</span><span class="dd-sub"><span class="en">Unit economics &amp; roadmap</span><span class="zh">單車經濟模型與路線圖</span></span></a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="contact.html"><span class="en">Contact</span><span class="zh">聯絡我們</span></a></div>
+    </div>
+    <div class="nav-right">
+      <button class="lang-btn" onclick="ZEBIKE_LANG()">繁體中文</button>
+      <a class="btn" href="apply.html"><span class="en">Apply now</span><span class="zh">立即申請</span></a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="hero" style="padding-top:40px;">
+    <div class="kicker"><span class="en">Know your numbers before you commit</span><span class="zh">落決定之前，先算清條數</span></div>
+    <h1><span class="en">Real net earnings, <span class="hl">per online hour</span>.</span><span class="zh">真實淨收入，<span class="hl">以上線時數計</span>。</span></h1>
+    <p class="lead"><span class="en">Platforms quote "minimum hourly rates" for active delivery time only. Waiting, returning and dead time are unpaid. Judge the job by earnings per online hour — this calculator does exactly that, using 2026/27 UK rider income research.</span><span class="zh">平台所謂「最低時薪」只計正在送單的時間。等單、回程、冇單的時間全部無錢收。呢個計算器用 2026/27 英國騎手收入調研，以上線總時數計出真實淨時薪。</span></p>
+  </div>
+
+  <!-- KEY WARNING -->
+  <div class="note warn">
+    <b><span class="en">The trap:</span><span class="zh">大陷阱：</span></b>
+    <span class="en">A bicycle rider gets £4.29 for a 20-min order. If that hour contains 15 min waiting and 10 min returning, the actual rate is ≈ £6.50 per online hour — far below the £12.88 "minimum". Always budget on online hours.</span>
+    <span class="zh">單車騎手一單 20 分鐘收 £4.29；若嗰個鐘有 15 分鐘等單、10 分鐘回程，實際只係約 £6.5/上線小時——遠低於 £12.88「最低時薪」。所有預算請以上線時數計。</span>
+  </div>
+
+  <!-- CALCULATOR -->
+  <section>
+    <div class="calc">
+      <div class="card">
+        <label><span class="en">Vehicle</span><span class="zh">交通工具</span></label>
+        <select id="vehicle">
+          <option value="ebike"><span class="en">E-bike (ZEBIKE)</span><span class="zh">電單車（ZEBIKE）</span></option>
+          <option value="bicycle"><span class="en">Bicycle</span><span class="zh">單車</span></option>
+          <option value="moped"><span class="en">Moped / scooter</span><span class="zh">摩托車</span></option>
+          <option value="car"><span class="en">Car</span><span class="zh">汽車</span></option>
+        </select>
+        <label><span class="en">Hours online / week</span><span class="zh">每週上線時數</span></label>
+        <input type="range" id="hours" min="10" max="70" value="35">
+        <div class="range-val" id="hoursVal">35 <span class="en">hrs</span><span class="zh">小時</span></div>
+        <label><span class="en">City</span><span class="zh">城市</span></label>
+        <select id="city">
+          <option value="london"><span class="en">London (high density)</span><span class="zh">倫敦（高單量）</span></option>
+          <option value="other"><span class="en">Manchester / Birmingham / other</span><span class="zh">曼徹斯特 / 伯明翰 / 其他</span></option>
+        </select>
+        <label><span class="en">Peak-focused shifts?</span><span class="zh">集中高峰時段？</span></label>
+        <select id="peak">
+          <option value="yes"><span class="en">Yes — lunch + dinner peaks, Fri/Sat nights</span><span class="zh">係——午市 + 晚市 + 五六晚</span></option>
+          <option value="no"><span class="en">No — mixed hours</span><span class="zh">唔係——普通時段</span></option>
+        </select>
+        <label><span class="en">Platforms</span><span class="zh">平台</span></label>
+        <select id="multi">
+          <option value="multi"><span class="en">2–3 apps (multi-apping)</span><span class="zh">2–3 個平台</span></option>
+          <option value="single"><span class="en">1 platform</span><span class="zh">單一平台</span></option>
+        </select>
+      </div>
+      <div class="card calc-out" id="out"></div>
+    </div>
+  </section>
+
+  <!-- CHART -->
+  <section>
+    <h2><span class="en">Net weekly earnings by vehicle (35 online hrs, London)</span><span class="zh">各交通工具每週淨收入（倫敦，35 上線小時）</span></h2>
+    <div class="chart-box" id="chart"></div>
+  </section>
+
+  <!-- STRATEGY -->
+  <section>
+    <h2><span class="en">How riders go from £16k to £28k a year</span><span class="zh">點樣由年賺 £16k 去到 £28k</span></h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3><span class="en">1. Multi-apping is the norm</span><span class="zh">1. 多平台接單係常態</span></h3>
+        <p class="mut"><span class="en">Running 2–3 apps and cherry-picking high-value orders is the single biggest lever — full-time multi-app riders reach £20,000–£28,000+ profit vs £16,000–£22,000 on one platform.</span><span class="zh">同時開 2–3 個 App 揀高價單，係收入最大槓桿——多平台全職騎手年利潤 £20,000–28,000+，單平台只有 £16,000–22,000。</span></p>
+      </div>
+      <div class="card">
+        <h3><span class="en">2. Chase order density, not rates</span><span class="zh">2. 追單密度，唔係追費率</span></h3>
+        <p class="mut"><span class="en">City-centre zones with dense restaurants mean short waits. In small towns, pick the platform with the most restaurants — coverage beats headline rates.</span><span class="zh">市中心餐廳密集等單短。小城鎮就要揀餐廳最多的平台——覆蓋率比名義費率更重要。</span></p>
+      </div>
+      <div class="card">
+        <h3><span class="en">3. Ride the peaks and the rain</span><span class="zh">3. 高峰同落雨係你嘅朋友</span></h3>
+        <p class="mut"><span class="en">Lunch 12–2, dinner 6–10, Friday &amp; Saturday nights, and rainy days push orders to £12–22/hr with surge multipliers and 100% rider tips.</span><span class="zh">午市 12–2、晚市 6–10、五六晚及雨天，加成 1.2–2 倍連 100% 歸騎手的貼士，時薪可達 £12–22。</span></p>
+      </div>
+      <div class="card">
+        <h3><span class="en">4. Keep the tax pot funded</span><span class="zh">4. 稅款要先預留</span></h3>
+        <p class="mut"><span class="en">Register as self-employed with HMRC once net income passes £1,000, reserve 20–30% of net income, and claim mileage where applicable. Filing deadline: 31 January.</span><span class="zh">淨收入超 £1,000 須向 HMRC 註冊自僱，預留 20–30% 稅款，並申報工作里程。報稅截止：1 月 31 日。</span></p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>© 2026 ZEBIKE · zebike.space</div>
+    <div><span class="en">Indicative figures from public 2026/27 research. Actual earnings vary. Not financial or tax advice.</span><span class="zh">數字來自公開 2026/27 調研，僅供參考。不構成財務或稅務意見。</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // 2026/27 research midpoints (gross £/online-hr) and fixed costs £/month
+  var V = {
+    ebike:  { lo: 10, hi: 16, ins: 45, charge: 8,  fuel: 0,  other: 15 },
+    bicycle:{ lo: 8,  hi: 14, ins: 20, charge: 0,  fuel: 0,  other: 10 },
+    moped:  { lo: 10, hi: 16, ins: 90, charge: 0,  fuel: 70, other: 30 },
+    car:    { lo: 11, hi: 18, ins: 130,charge: 0,  fuel: 160,other: 60, londonPenalty: 700 }
+  };
+  var fmt = function (n) { return "£" + Math.round(n).toLocaleString("en-GB"); };
+  var chart = null;
+
+  function calc() {
+    var v = V[document.getElementById("vehicle").value];
+    var h = +document.getElementById("hours").value;
+    var city = document.getElementById("city").value;
+    var peak = document.getElementById("peak").value === "yes";
+    var multi = document.getElementById("multi").value === "multi";
+    document.getElementById("hoursVal").innerHTML = h + ' <span class="en">hrs</span><span class="zh">小時</span>';
+
+    // rate within lo..hi band, modifiers
+    var mid = (v.lo + v.hi) / 2;
+    if (peak) mid *= 1.25;
+    if (multi) mid *= 1.1;
+    if (city === "london") mid *= 1.05;
+    mid = Math.min(mid, v.hi * 1.15);
+
+    var grossW = h * mid, grossM = grossW * 4.33;
+    var costs = v.ins + v.charge + v.fuel + v.other;
+    if (city === "london" && v.londonPenalty) costs += v.londonPenalty;
+    var netM = grossM - costs;
+    var netH = netM / (h * 4.33);
+    var reserve = netM * 0.25;
+    var yearly = netM * 12;
+
+    document.getElementById("out").innerHTML =
+      '<div class="row"><span><span class="en">Effective gross rate / online hour</span><span class="zh">有效毛時薪／上線小時</span></span><b>£' + mid.toFixed(2) + '</b></div>' +
+      '<div class="row"><span><span class="en">Gross weekly / monthly</span><span class="zh">毛收入（週／月）</span></span><b>' + fmt(grossW) + ' / ' + fmt(grossM) + '</b></div>' +
+      '<div class="row"><span><span class="en">Running costs / month (insurance, fuel/charging, wear)</span><span class="zh">每月營運成本（保險、油電、損耗）</span></span><span class="neg">−' + fmt(costs) + '</span></div>' +
+      '<div class="row"><span><span class="en">Net monthly</span><span class="zh">每月淨收入</span></span><span class="big ' + (netM > 0 ? "pos" : "neg") + '">' + fmt(netM) + '</span></div>' +
+      '<div class="row"><span><span class="en">Net per online hour</span><span class="zh">每上線小時淨收入</span></span><b class="' + (netH > 0 ? "pos" : "neg") + '">£' + netH.toFixed(2) + '</b></div>' +
+      '<div class="row"><span><span class="en">Tax reserve (25%) → take-home</span><span class="zh">稅款預留（25%）→ 到手</span></span><b>' + fmt(reserve) + ' → ' + fmt(netM - reserve) + '</b></div>' +
+      '<div class="row"><span><span class="en">Net profit / year (before tax)</span><span class="zh">年淨利潤（稅前）</span></span><b class="pos">' + fmt(yearly) + '</b></div>';
+    drawChart(city);
+  }
+
+  function drawChart(city) {
+    var h = +document.getElementById("hours").value;
+    var names = { ebike: ["E-bike", "電單車"], bicycle: ["Bicycle", "單車"], moped: ["Moped", "摩托車"], car: ["Car", "汽車"] };
+    var data = [];
+    Object.keys(names).forEach(function (k) {
+      var v = V[k];
+      var mid = (v.lo + v.hi) / 2;
+      var costs = v.ins + v.charge + v.fuel + v.other;
+      if (city === "london" && v.londonPenalty) costs += v.londonPenalty;
+      data.push(+(h * mid * 4.33 - costs).toFixed(0));
+    });
+    var lang = document.documentElement.getAttribute("data-lang");
+    var cats = Object.keys(names).map(function (k) { return lang === "zh" ? names[k][1] : names[k][0]; });
+    var el = document.getElementById("chart");
+    chart = chart || echarts.init(el);
+    chart.setOption({
+      backgroundColor: "transparent",
+      grid: { left: 60, right: 24, top: 30, bottom: 40 },
+      tooltip: { trigger: "axis", formatter: "{b}: £{c}/mo" },
+      xAxis: { type: "category", data: cats, axisLabel: { color: "#71767b" }, axisLine: { lineStyle: { color: "#2f3336" } } },
+      yAxis: { type: "value", axisLabel: { color: "#71767b", formatter: "£{value}" }, splitLine: { lineStyle: { color: "#2f3336" } } },
+      series: [{
+        type: "bar", barWidth: 52,
+        data: data.map(function (d, i) {
+          var c = i === 0 ? "#1d9bf0" : (d < 0 ? "#f4212e" : "#3e4144");
+          return { value: d, itemStyle: { color: c, borderRadius: 6 } };
+        }),
+        label: { show: true, position: "top", color: "#e7e9ea", formatter: "£{c}" }
+      }]
+    });
+  }
+
+  ["vehicle", "hours", "city", "peak", "multi"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener("input", calc); el.addEventListener("change", calc);
+  });
+  document.addEventListener("DOMContentLoaded", calc);
+  document.addEventListener("langchange", function () { calc(); });
+})();
+</script>
+
+</body>
+</html>

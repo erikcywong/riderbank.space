@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact &amp; Apply — ZEBIKE</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/i18n.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="bolt">⚡</span> ZEBIKE</a>
+    <div class="nav-links">
+      <div class="nav-item">
+        <span class="nav-label"><span class="en">Riders</span><span class="zh">騎手方案</span></span>
+        <div class="dropdown">
+          <a href="plans.html"><span class="en">Ride-to-Own Plans</span><span class="zh">租後購方案</span><span class="dd-sub"><span class="en">24 months, own it at the end</span><span class="zh">24個月期滿擁有</span></span></a>
+          <a href="apply.html"><span class="en">Join &amp; Pre-Check</span><span class="zh">加入及預審</span><span class="dd-sub"><span class="en">2-minute RideScore</span><span class="zh">2 分鐘 RideScore 預審</span></span></a>
+          <a href="earnings.html"><span class="en">Earnings Calculator</span><span class="zh">收入計算器</span><span class="dd-sub"><span class="en">See your real net hourly pay</span><span class="zh">計算真實淨時薪</span></span></a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label"><span class="en">How it works</span><span class="zh">營運詳情</span></span>
+        <div class="dropdown">
+          <a href="operations.html"><span class="en">Operations &amp; Support</span><span class="zh">營運與支援</span><span class="dd-sub"><span class="en">Onboarding, payments, maintenance</span><span class="zh">申請流程、付款、維修</span></span></a>
+          <a href="business.html"><span class="en">Business Model</span><span class="zh">商業模式</span><span class="dd-sub"><span class="en">Unit economics &amp; roadmap</span><span class="zh">單車經濟模型與路線圖</span></span></a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="contact.html" class="on"><span class="en">Contact</span><span class="zh">聯絡我們</span></a></div>
+    </div>
+    <div class="nav-right">
+      <button class="lang-btn" onclick="ZEBIKE_LANG()">繁體中文</button>
+      <a class="btn" href="#apply"><span class="en">Apply now</span><span class="zh">立即申請</span></a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="hero" style="padding-top:40px;">
+    <div class="kicker"><span class="en">Get on the road</span><span class="zh">即刻上路</span></div>
+    <h1><span class="en">Apply in <span class="hl">5 minutes</span>.</span><span class="zh">5 分鐘<span class="hl">申請</span>。</span></h1>
+    <p class="lead"><span class="en">Fill in the form below — we reply within one working day in Cantonese or English with your verification checklist.</span><span class="zh">填妥以下表格——我們會於一個工作天內以粵語或英語回覆，並附上核實清單。</span></p>
+  </div>
+
+  <!-- APPLY -->
+  <section id="apply">
+    <div class="grid g2">
+      <div class="card">
+        <h3><span class="en">Rider application</span><span class="zh">騎手申請</span></h3>
+        <form onsubmit="alert('Demo form — connect to backend / email before launch.'); return false;">
+          <label style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px;"><span class="en">Full name</span><span class="zh">全名</span></label>
+          <input type="text" style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px 12px;font-size:14px;">
+          <label style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px;"><span class="en">City</span><span class="zh">城市</span></label>
+          <select style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px 12px;font-size:14px;">
+            <option>London</option><option>Manchester</option><option>Birmingham</option><option>Other 其他</option>
+          </select>
+          <label style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px;"><span class="en">Platform account</span><span class="zh">平台帳戶</span></label>
+          <select style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px 12px;font-size:14px;">
+            <option>Deliveroo</option><option>Uber Eats</option><option>Just Eat</option><option>2+ apps</option>
+          </select>
+          <label style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px;"><span class="en">Plan of interest</span><span class="zh">有意方案</span></label>
+          <select style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px 12px;font-size:14px;">
+            <option>Starter 入門 — £79/mo 租後購</option>
+            <option>Pro 專業 — £112/mo 租後購</option>
+            <option>Flex 彈性 — £59/mo 純租</option>
+          </select>
+          <label style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px;">WhatsApp</label>
+          <input type="text" placeholder="+44 ..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px 12px;font-size:14px;">
+          <button class="btn" type="submit" style="margin-top:20px;width:100%;"><span class="en">Submit application</span><span class="zh">提交申請</span></button>
+        </form>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3><span class="en">What to prepare</span><span class="zh">請準備好</span></h3>
+          <ul class="clean mut">
+            <li><span class="en">Photo ID (passport / BRP)</span><span class="zh">證件（護照／BRP）</span></li>
+            <li><span class="en">Home Office right-to-work share code</span><span class="zh">內政部工作權限 share code</span></li>
+            <li><span class="en">Active rider account (4+ weeks earnings)</span><span class="zh">活躍騎手帳戶（有 4 週以上收入）</span></li>
+            <li><span class="en">UK debit card / bank for Direct Debit</span><span class="zh">英國扣賬卡／銀行戶口（Direct Debit 用）</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="en">Direct contact</span><span class="zh">直接聯絡</span></h3>
+          <p class="mut">WhatsApp: <b>+44 7XXX XXXXXX</b><br><span class="en">Email:</span><span class="zh">電郵：</span> <b>ride@zebike.space</b><br><span class="en">Rider support: 7 days, 08:00–22:00 UK time (Cantonese / English)</span><span class="zh">騎手支援：一週七日，英國時間 08:00–22:00（粵語／英語）</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section>
+    <h2><span class="en">Community partners &amp; rider wellbeing</span><span class="zh">社區夥伴及騎手福祉</span></h2>
+    <p class="lead"><span class="en">We grow through HK community networks — and we signpost independent, free support so riders are never alone. These organisations are independent of ZEBIKE.</span><span class="zh">我們透過港人社區網絡成長——同時主動提供獨立免費支援，騎手永不孤單。以下組織與 ZEBIKE 無隸屬關係。</span></p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th><span class="en">Organisation</span><span class="zh">機構</span></th><th><span class="en">What they offer</span><span class="zh">服務</span></th><th><span class="en">Contact</span><span class="zh">聯絡</span></th></tr></thead>
+        <tbody>
+          <tr><td><b><span class="en">Hong Kong Aid 港援</span><span class="zh">港援 Hong Kong Aid</span></b></td><td><span class="en">Emotional support helpline (to 2am), free Cantonese immigration legal advice (IAA Level 3)</span><span class="zh">情緒支援熱線（至凌晨2點）、免費粵語移民法律意見（IAA Level 3）</span></td><td class="mut">020 8432 3286 · hkaid.org.uk · Telegram: t.me/hongkongaid</td></tr>
+          <tr><td><b><span class="en">Hongkongers in Britain 英國港僑協會</span><span class="zh">英國港僑協會 HKB</span></b></td><td><span class="en">Policy advocacy, civic forums, community support (Cantonese events)</span><span class="zh">政策倡議、公民講壇、社區支援（活動以粵語進行）</span></td><td class="mut">hongkongers.org.uk</td></tr>
+          <tr><td><b><span class="en">Barnardo's BN(O) helpline</span><span class="zh">Barnardo's BNO 支援熱線</span></b></td><td><span class="en">National free helpline: wellbeing &amp; cost-of-living support, Cantonese available</span><span class="zh">國家級免費熱線：心理與生活成本支援（含廣東話）</span></td><td class="mut">0800 151 2605（免費）</td></tr>
+          <tr><td><b><span class="en">BN(O) Welcome Hubs</span><span class="zh">各地 BNO 歡迎站</span></b></td><td><span class="en">Government-funded employment, skills &amp; integration support (West Midlands, East of England)</span><span class="zh">政府資助：就業、技能及融入支援（西中部、東英格蘭）</span></td><td class="mut">BNO@wolverhampton.gov.uk · hkbno@localgoveasteng.gov.uk</td></tr>
+          <tr><td><b><span class="en">IWGB union</span><span class="zh">IWGB 工會</span></b></td><td><span class="en">Rider union — collective action on rider rights and pay</span><span class="zh">騎手工會——爭取騎手權益及薪酬</span></td><td class="mut">iwgb.org.uk</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>© 2026 ZEBIKE · zebike.space</div>
+    <div><span class="en">ZEBIKE is an independent e-bike agency. Listed support organisations operate independently.</span><span class="zh">ZEBIKE 為獨立電單車代理。所列支援組織均獨立運作。</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

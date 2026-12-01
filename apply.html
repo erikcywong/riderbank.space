@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join ZEBIKE — Pre-Check &amp; RideScore</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/i18n.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="bolt">⚡</span> ZEBIKE</a>
+    <div class="nav-links">
+      <div class="nav-item">
+        <span class="nav-label"><span class="en">Riders</span><span class="zh">騎手方案</span></span>
+        <div class="dropdown">
+          <a href="plans.html"><span class="en">Ride-to-Own Plans</span><span class="zh">租後購方案</span><span class="dd-sub"><span class="en">24 months, own it at the end</span><span class="zh">24個月期滿擁有</span></span></a>
+          <a href="earnings.html"><span class="en">Earnings Calculator</span><span class="zh">收入計算器</span><span class="dd-sub"><span class="en">See your real net hourly pay</span><span class="zh">計算真實淨時薪</span></span></a>
+          <a href="apply.html"><span class="en">Join &amp; Pre-Check</span><span class="zh">加入及預審</span><span class="dd-sub"><span class="en">2-minute RideScore assessment</span><span class="zh">2 分鐘 RideScore 預審</span></span></a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label"><span class="en">How it works</span><span class="zh">營運詳情</span></span>
+        <div class="dropdown">
+          <a href="operations.html"><span class="en">Operations &amp; Support</span><span class="zh">營運與支援</span><span class="dd-sub"><span class="en">Onboarding, payments, maintenance</span><span class="zh">申請流程、付款、維修</span></span></a>
+          <a href="business.html"><span class="en">Business Model</span><span class="zh">商業模式</span><span class="dd-sub"><span class="en">Unit economics &amp; roadmap</span><span class="zh">單車經濟模型與路線圖</span></span></a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="contact.html"><span class="en">Contact</span><span class="zh">聯絡我們</span></a></div>
+    </div>
+    <div class="nav-right">
+      <button class="lang-btn" onclick="ZEBIKE_LANG()">繁體中文</button>
+      <a class="btn" href="apply.html"><span class="en">Apply now</span><span class="zh">立即申請</span></a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="hero" style="padding-top:40px;">
+    <div class="kicker"><span class="en">Join the riders' community</span><span class="zh">加入騎手社群</span></div>
+    <h1><span class="en">2-minute <span class="hl">RideScore</span> pre-check.</span><span class="zh">2 分鐘 <span class="hl">RideScore</span> 預審。</span></h1>
+    <p class="lead"><span class="en">No UK credit history? Good — we don't start there. RideScore is our own preliminary assessment built on how you actually work: platform tenure, hours, earnings and payment behaviour. Green light = approved plan recommendation. Final verification happens at sign-up with right-to-work + Open Banking income checks.</span><span class="zh">無英國信用記錄？無問題——我們不從信用記錄開始。RideScore 基於你的真實工作數據：平台年資、時數、收入及繳費行為。綠燈即獲方案建議；正式核證於簽約時以工作權限 + Open Banking 收入核驗進行。</span></p>
+    <div class="cta">
+      <a class="btn" href="https://wa.me/447XXXXXXXXX?text=Hi%20ZEBIKE%2C%20I%20want%20to%20join%20the%20rider%20community" target="_blank"><span class="en">💬 WhatsApp us first</span><span class="zh">💬 WhatsApp 我們先傾</span></a>
+      <a class="btn ghost" href="#score"><span class="en">Skip — check my RideScore →</span><span class="zh">跳過——直接測 RideScore →</span></a>
+    </div>
+  </div>
+
+  <!-- FUNNEL -->
+  <section>
+    <h2><span class="en">Your journey</span><span class="zh">你的流程</span></h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th><span class="en">Step</span><span class="zh">步驟</span></th><th><span class="en">Where</span><span class="zh">渠道</span></th><th><span class="en">What happens</span><span class="zh">內容</span></th><th><span class="en">Time</span><span class="zh">時間</span></th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>Facebook group</b></td><td><span class="en">Join "ZEBIKE Riders UK 港人騎手會" — see real rider earnings, ask anything</span><span class="zh">加入「ZEBIKE Riders UK 港人騎手會」——看真實騎手收入，隨便問</span></td><td class="mut">2 min</td></tr>
+          <tr><td>2</td><td><b>WhatsApp</b></td><td><span class="en">1-to-1 chat in Cantonese: your city, platform, hours — we map you to a plan</span><span class="zh">粵語一對一：你的城市、平台、時數——為你配對方案</span></td><td class="mut">same day</td></tr>
+          <tr><td>3</td><td><b>RideScore (this page)</b></td><td><span class="en">Preliminary assessment → instant plan recommendation</span><span class="zh">初步評測 → 即時方案建議</span></td><td class="mut">2 min</td></tr>
+          <tr><td>4</td><td><b>Verification</b></td><td><span class="en">ID + share code + Open Banking income confirmation (you approve access, we never see your password)</span><span class="zh">證件 + share code + Open Banking 收入確認（你授權，我們不會看到你的銀行密碼）</span></td><td class="mut">24–48 h</td></tr>
+          <tr><td>5</td><td><b>Ride</b></td><td><span class="en">E-sign, deposit (if any), collect bike — on the road within 48h of approval</span><span class="zh">電子簽約、按金（如有）、取車——批核後 48 小時內上路</span></td><td class="mut">48 h</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- RIDESCORE -->
+  <section id="score">
+    <h2><span class="en">RideScore preliminary assessment</span><span class="zh">RideScore 初步評測</span></h2>
+    <p class="lead"><span class="en">Answer honestly — the score only shapes which plan we offer you first. It is NOT a formal credit check and leaves no footprint on your credit file.</span><span class="zh">請如實填寫——分數只影響我們首先向你推薦哪個方案。呢個唔係正式信用查詢，不會在你的信用報告留下任何記錄。</span></p>
+    <div class="calc">
+      <div class="card">
+        <label><span class="en">1. Platform tenure (rider account age)</span><span class="zh">1. 平台年資（騎手帳戶年期）</span></label>
+        <select id="tenure">
+          <option value="0">Not yet a rider / 未做騎手 — 少於 4 週</option>
+          <option value="15">4 週 – 3 個月 (4wks–3mo)</option>
+          <option value="25" selected>3 – 6 個月 (3–6 mo)</option>
+          <option value="35">6 個月或以上 (6mo+)</option>
+        </select>
+        <label><span class="en">2. Weekly online hours</span><span class="zh">2. 每週上線時數</span></label>
+        <select id="hours">
+          <option value="0">少於 15 小時 (<15)</option>
+          <option value="10" selected>15 – 25 小時 (hrs)</option>
+          <option value="18">25 – 40 小時 (hrs)</option>
+          <option value="25">40 小時以上 (full-time 全職)</option>
+        </select>
+        <label><span class="en">3. Estimated monthly net income</span><span class="zh">3. 估計每月淨收入</span></label>
+        <select id="income">
+          <option value="0">少於 £800 (<£800)</option>
+          <option value="10" selected>£800 – £1,500</option>
+          <option value="18">£1,500 – £2,500</option>
+          <option value="25">£2,500+</option>
+        </select>
+        <label><span class="en">4. UK bank account with Direct Debit?</span><span class="zh">4. 有英國銀行戶口可用 Direct Debit？</span></label>
+        <select id="bank">
+          <option value="5" selected>Yes</option>
+          <option value="0">No</option>
+        </select>
+        <label><span class="en">5. UK address 3+ months?</span><span class="zh">5. 英國住址滿 3 個月？</span></label>
+        <select id="addr">
+          <option value="5" selected>Yes</option>
+          <option value="0">No</option>
+        </select>
+        <label><span class="en">6. Past defaults / CCJs?</span><span class="zh">6. 曾有欠債違約／CCJ？</span></label>
+        <select id="default">
+          <option value="10" selected>None 無</option>
+          <option value="-20">Yes 有</option>
+        </select>
+        <label><span class="en">7. Right to work share code ready?</span><span class="zh">7. 已備妥工作權限 share code？</span></label>
+        <select id="rtw">
+          <option value="5" selected>Yes</option>
+          <option value="0">Not yet 未有</option>
+        </select>
+      </div>
+      <div class="card calc-out" id="result"></div>
+    </div>
+    <div class="note warn"><span class="en">Compliance note: this is an in-house preliminary assessment. A formal credit decision uses (a) Open Banking income verification with your consent, and (b) a soft-search credit reference check via our licensed credit partner — which requires FCA consumer-credit authorisation or a credit-broker arrangement. Neither happens on this page.</span><span class="zh">合規說明：呢個係我們自建的初步評測。正式信用決定採用 (a) 你授權的 Open Banking 收入核驗，及 (b) 經持牌信貸夥伴的軟性信用查詢——需 FCA 消費信貸授權或信貸中介安排。兩者均不在本頁進行。</span></div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>© 2026 ZEBIKE · zebike.space</div>
+    <div><span class="en">RideScore is indicative only and does not constitute a credit decision or financial advice.</span><span class="zh">RideScore 僅供參考，不構成信貸決定或財務建議。</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var W = "https://wa.me/447XXXXXXXXX?text=";
+  function score() {
+    var ids = ["tenure", "hours", "income", "bank", "addr", "default", "rtw"];
+    var total = 0;
+    ids.forEach(function (id) { total += +document.getElementById(id).value; });
+    total = Math.max(0, Math.min(100, total));
+
+    var lang = document.documentElement.getAttribute("data-lang");
+    var band, en, zh, planEn, planZh;
+    if (total >= 75) {
+      band = "green"; planEn = "Starter or Pro — instant recommendation"; planZh = "入門或專業——即時推薦";
+      en = "Green light. Your work pattern supports full rent-to-own approval at sign-up verification."; zh = "綠燈。你的工作模式支持簽約核證後即時批出租後購。";
+    } else if (total >= 55) {
+      band = "blue"; planEn = "Starter with £99 deposit (reduces monthly £3.50)"; planZh = "入門方案 + £99 按金（月費減 £3.50）";
+      en = "Amber-green. Approved route with a refundable deposit, or start on Flex and switch."; zh = "黃綠燈。可批，但須繳可退按金；或先彈性租後轉租後購。";
+    } else if (total >= 40) {
+      band = "yellow"; planEn = "Flex first — switch to rent-to-own after 3 on-time months"; planZh = "先彈性租——準時繳費 3 個月後轉租後購";
+      en = "Build track record first. 3 months of on-time Flex payments upgrades your RideScore automatically."; zh = "先建立記錄。3 個月準時繳付彈性租，RideScore 會自動提升。";
+    } else {
+      band = "red"; planEn = "Re-apply after 8 weeks of riding history"; planZh = "騎滿 8 週後再申請";
+      en = "Not yet. Keep riding — once you have 8+ weeks of platform earnings history, re-run this check."; zh = "時機未到。繼續騎——有 8 週以上平台收入記錄後再測一次。";
+    }
+
+    var barColor = band === "green" ? "#00ba7c" : band === "red" ? "#f4212e" : band === "yellow" ? "#ffd400" : "#1d9bf0";
+    var msg = "Hi ZEBIKE, my RideScore is " + total + "/100. Recommended: " + planEn + ". City/city: ___ , platform: ___. I'd like to apply.";
+    document.getElementById("result").innerHTML =
+      '<div class="row"><span><b>RideScore</b></span><b style="color:' + barColor + ';font-size:32px;">' + total + '/100</b></div>' +
+      '<div class="row"><span><span class="en">' + en + '</span><span class="zh">' + zh + '</span></span></div>' +
+      '<div class="row"><span><b><span class="en">Recommended first plan</span><span class="zh">建議首選方案</span></b></span></div>' +
+      '<div class="row"><b>' + (lang === "zh" ? planZh : planEn) + '</b></div>' +
+      '<a class="btn" style="margin-top:14px;display:block;text-align:center;" target="_blank" href="' + W + encodeURIComponent(msg) + '"><span class="en">💬 Send result via WhatsApp</span><span class="zh">💬 經 WhatsApp 發送結果</span></a>';
+  }
+  ["tenure", "hours", "income", "bank", "addr", "default", "rtw"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener("input", score); el.addEventListener("change", score);
+  });
+  document.addEventListener("DOMContentLoaded", score);
+  document.addEventListener("langchange", score);
+})();
+</script>
+
+</body>
+</html>

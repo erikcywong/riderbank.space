@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ride-to-Own Plans — ZEBIKE</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/i18n.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="bolt">⚡</span> ZEBIKE</a>
+    <div class="nav-links">
+      <div class="nav-item">
+        <span class="nav-label"><span class="en">Riders</span><span class="zh">騎手方案</span></span>
+        <div class="dropdown">
+          <a href="plans.html" class="on"><span class="en">Ride-to-Own Plans</span><span class="zh">租後購方案</span><span class="dd-sub"><span class="en">24 months, own it at the end</span><span class="zh">24個月期滿擁有</span></span></a>
+          <a href="apply.html"><span class="en">Join &amp; Pre-Check</span><span class="zh">加入及預審</span><span class="dd-sub"><span class="en">2-minute RideScore</span><span class="zh">2 分鐘 RideScore 預審</span></span></a>
+          <a href="earnings.html"><span class="en">Earnings Calculator</span><span class="zh">收入計算器</span><span class="dd-sub"><span class="en">See your real net hourly pay</span><span class="zh">計算真實淨時薪</span></span></a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label"><span class="en">How it works</span><span class="zh">營運詳情</span></span>
+        <div class="dropdown">
+          <a href="operations.html"><span class="en">Operations &amp; Support</span><span class="zh">營運與支援</span><span class="dd-sub"><span class="en">Onboarding, payments, maintenance</span><span class="zh">申請流程、付款、維修</span></span></a>
+          <a href="business.html"><span class="en">Business Model</span><span class="zh">商業模式</span><span class="dd-sub"><span class="en">Unit economics &amp; roadmap</span><span class="zh">單車經濟模型與路線圖</span></span></a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="contact.html"><span class="en">Contact</span><span class="zh">聯絡我們</span></a></div>
+    </div>
+    <div class="nav-right">
+      <button class="lang-btn" onclick="ZEBIKE_LANG()">繁體中文</button>
+      <a class="btn" href="apply.html"><span class="en">Apply now</span><span class="zh">立即申請</span></a>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <div class="hero" style="padding-top:40px;">
+    <div class="kicker"><span class="en">Ride-to-Own · 24-month hire-purchase</span><span class="zh">租後購 · 24 個月分期購置</span></div>
+    <h1><span class="en">Pay weekly or monthly.<br><span class="hl">Own the bike at the end.</span></span><span class="zh">週供或月供。<br><span class="hl">期滿部車就係你。</span></span></h1>
+    <p class="lead"><span class="en">No UK credit history required. Approval is based on your rider account — you're already earning, we just make the tool affordable.</span><span class="zh">毋須英國信貸記錄。批核基於你的騎手帳戶——你已經在賺錢，我們只係令工具變得負擔得起。</span></p>
+  </div>
+
+  <!-- PLAN TABLE -->
+  <section>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th><span class="en">Starter</span><span class="zh">入門</span><br><span class="badge blue"><span class="en">RENT-TO-OWN</span><span class="zh">租後購</span></span></th>
+            <th><span class="en">Pro</span><span class="zh">專業</span><br><span class="badge blue"><span class="en">RENT-TO-OWN</span><span class="zh">租後購</span></span></th>
+            <th><span class="en">Flex</span><span class="zh">彈性</span><br><span class="badge yellow"><span class="en">RENT ONLY</span><span class="zh">純租</span></span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b><span class="en">Bike</span><span class="zh">車款</span></b></td>
+            <td><span class="en">City e-bike (250W, 60–80km range)</span><span class="zh">城市電單車（250W，續航 60–80km）</span></td>
+            <td><span class="en">Cargo-capable e-bike (250W, 80–100km range, rack)</span><span class="zh">載貨電單車（250W，續航 80–100km，附貨架）</span></td>
+            <td><span class="en">City e-bike (shared fleet)</span><span class="zh">城市電單車（共享車隊）</span></td>
+          </tr>
+          <tr>
+            <td><b><span class="en">Term</span><span class="zh">年期</span></b></td>
+            <td class="num"><span class="en">24 months</span><span class="zh">24 個月</span></td>
+            <td class="num"><span class="en">24 months</span><span class="zh">24 個月</span></td>
+            <td class="num"><span class="en">Rolling</span><span class="zh">滾動式</span></td>
+          </tr>
+          <tr>
+            <td><b><span class="en">Monthly</span><span class="zh">月費</span></b></td>
+            <td class="num"><b>£79</b></td>
+            <td class="num"><b>£112</b></td>
+            <td class="num"><b>£59</b></td>
+          </tr>
+          <tr>
+            <td><b><span class="en">Weekly option</span><span class="zh">週付</span></b></td>
+            <td class="num">£18.50</td>
+            <td class="num">£26</td>
+            <td class="num">£14</td>
+          </tr>
+          <tr>
+            <td><b><span class="en">Deposit</span><span class="zh">按金</span></b></td>
+            <td class="num"><span class="en">£0 or £99*</span><span class="zh">£0 或 £99*</span></td>
+            <td class="num"><span class="en">£0 or £99*</span><span class="zh">£0 或 £99*</span></td>
+            <td class="num">£99</td>
+          </tr>
+          <tr>
+            <td><b><span class="en">Total over 24 mo</span><span class="zh">24 個月總計</span></b></td>
+            <td class="num">£1,896 <span class="mut">(<span class="en">bike RRP ≈ £1,299</span><span class="zh">原價約 £1,299</span>)</span></td>
+            <td class="num">£2,688 <span class="mut">(<span class="en">bike RRP ≈ £1,899</span><span class="zh">原價約 £1,899</span>)</span></td>
+            <td class="num">£59<span class="en">/mo, no ownership</span><span class="zh">/月，無業權</span></td>
+          </tr>
+          <tr>
+            <td><b><span class="en">Ownership</span><span class="zh">業權</span></b></td>
+            <td class="pos"><span class="en">Yes — transfers at month 24 (£10 admin)</span><span class="zh">有——第 24 個月過戶（行政費 £10）</span></td>
+            <td class="pos"><span class="en">Yes — transfers at month 24 (£10 admin)</span><span class="zh">有——第 24 個月過戶（行政費 £10）</span></td>
+            <td class="neg"><span class="en">No</span><span class="zh">無</span></td>
+          </tr>
+          <tr>
+            <td><b><span class="en">Servicing</span><span class="zh">維修保養</span></b></td>
+            <td colspan="2"><span class="en">First 12 months free (2 scheduled services + labour discounts after)</span><span class="zh">首 12 個月免費（2 次定期保養，其後人工折扣）</span></td>
+            <td><span class="en">Included</span><span class="zh">包含</span></td>
+          </tr>
+          <tr>
+            <td><b><span class="en">Battery cover</span><span class="zh">電池保障</span></b></td>
+            <td colspan="2"><span class="en">Capacity &lt;70% within 24 months → free replacement</span><span class="zh">24 個月內容量低於 70% → 免費更換</span></td>
+            <td><span class="en">Included</span><span class="zh">包含</span></td>
+          </tr>
+          <tr>
+            <td><b><span class="en">Anti-theft</span><span class="zh">防盜</span></b></td>
+            <td colspan="2"><span class="en">GPS tracker + remote immobiliser + D-lock included; theft protection plan optional</span><span class="zh">內置 GPS 追蹤 + 遙距斷電 + D 鎖；可加購失竊保障</span></td>
+            <td><span class="en">GPS included</span><span class="zh">內置 GPS</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mut" style="font-size:13px;">* <span class="en">£99 deposit reduces monthly by £3.50 (Starter) / £4.50 (Pro). Deposit refunded at ownership transfer or buyout.</span><span class="zh">£99 按金可令月費減 £3.50（入門）/ £4.50（專業）。過戶或買斷時按金退回。</span></p>
+  </section>
+
+  <!-- EARLY OWNERSHIP -->
+  <section>
+    <h2><span class="en">Early Ownership Option (EOO)</span><span class="zh">提前買斷選項</span></h2>
+    <div class="grid g3">
+      <div class="card">
+        <h3><span class="en">After month 6</span><span class="zh">第 6 個月後</span></h3>
+        <p class="mut"><span class="en">Buy out any time from month 6. Remaining ownership fees discounted <b>25%</b> — e.g. Starter buyout at month 12 costs ≈ £990.</span><span class="zh">第 6 個月起任何時間可買斷。餘下費用 <b>75 折</b>——例如入門方案第 12 個月買斷約 £990。</span></p>
+      </div>
+      <div class="card">
+        <h3><span class="en">Why buy out early?</span><span class="zh">點解要提早買斷？</span></h3>
+        <p class="mut"><span class="en">No more monthly payments, tax-deductible as a business asset, and unlock upgrade offers from ZEBIKE's agency store.</span><span class="zh">毋須再月供、可作營業資產扣稅，並解鎖 ZEBIKE 代理商店的升級優惠。</span></p>
+      </div>
+      <div class="card">
+        <h3><span class="en">Flex → RTO switch</span><span class="zh">彈性租 → 租後購</span></h3>
+        <p class="mut"><span class="en">Started on Flex and now riding full-time? Switch to Starter or Pro within 6 months and we credit up to 3 months of Flex rent.</span><span class="zh">由彈性租轉為全職？6 個月內轉入門或專業方案，最多 3 個月 Flex 租金可抵扣。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S INCLUDED -->
+  <section>
+    <h2><span class="en">What's included in every plan</span><span class="zh">所有方案均包含</span></h2>
+    <div class="grid g4">
+      <div class="card"><div class="icon">🛠️</div><h3><span class="en">Maintenance</span><span class="zh">維修保養</span></h3><p class="mut"><span class="en">Partner repair hubs in London, Manchester &amp; Birmingham. Priority booking for ZEBIKE riders.</span><span class="zh">倫敦、曼徹斯特、伯明翰合作維修站。ZEBIKE 騎手優先預約。</span></p></div>
+      <div class="card"><div class="icon">🛡️</div><h3><span class="en">Insurance pathway</span><span class="zh">保險途徑</span></h3><p class="mut"><span class="en">Group hire &amp; reward insurance scheme via partners — cheaper than going solo, billed monthly.</span><span class="zh">經夥伴的商業配送保險團體計劃——較個人投保平，可月繳。</span></p></div>
+      <div class="card"><div class="icon">🔋</div><h3><span class="en">Charging kit</span><span class="zh">充電配套</span></h3><p class="mut"><span class="en">Charger + spare battery bundle at cost price. Charging cost ≈ £0.10–0.15 per full charge.</span><span class="zh">充電器 + 後備電池以成本價供應。每次充滿約 £0.10–0.15。</span></p></div>
+      <div class="card"><div class="icon">🇭🇰</div><h3><span class="en">Cantonese support</span><span class="zh">粵語支援</span></h3><p class="mut"><span class="en">WhatsApp support in Cantonese/English, 7 days. Rider community group with tips &amp; hotspots.</span><span class="zh">WhatsApp 粵語/英語支援，一週七日。騎手社群分享貼士及接單熱點。</span></p></div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section>
+    <h2><span class="en">Plan calculator</span><span class="zh">方案計算器</span></h2>
+    <p class="lead"><span class="en">Compare Rent-to-Own vs buying upfront vs Flex rent — after your RTO payment, insurance and charging.</span><span class="zh">比較「租後購」、一次過買車及純租——已計及月供、保險及充電成本。</span></p>
+    <div class="calc">
+      <div class="card">
+        <label><span class="en">Plan</span><span class="zh">方案</span></label>
+        <select id="plan">
+          <option value="starter">Starter 入門 — £79/mo 租後購 RTO</option>
+          <option value="pro">Pro 專業 — £112/mo 租後購 RTO</option>
+          <option value="flex">Flex 彈性 — £59/mo 純租 rent</option>
+          <option value="upfront">Buy upfront 一次過買斷 — £1,299</option>
+        </select>
+        <label><span class="en">Hours online / week</span><span class="zh">每週上線時數</span></label>
+        <input type="range" id="hours" min="10" max="60" value="35">
+        <div class="range-val" id="hoursVal">35 <span class="en">hrs</span><span class="zh">小時</span></div>
+        <label><span class="en">Gross hourly rate (£)</span><span class="zh">毛時薪 (£)</span></label>
+        <input type="range" id="rate" min="8" max="16" value="12">
+        <div class="range-val" id="rateVal">£12</div>
+        <label><span class="en">City</span><span class="zh">城市</span></label>
+        <select id="city">
+          <option value="london"><span class="en">London</span><span class="zh">倫敦</span></option>
+          <option value="other"><span class="en">Manchester / Birmingham / other</span><span class="zh">曼徹斯特 / 伯明翰 / 其他</span></option>
+        </select>
+      </div>
+      <div class="card calc-out" id="out">
+        <!-- filled by JS -->
+      </div>
+    </div>
+    <div class="note"><span class="en">Assumptions: hire &amp; reward insurance ≈ £45/mo (group scheme), charging ≈ £8/mo, tax reserve 25% not shown — self-employed riders should reserve 20–30% of net income for HMRC.</span><span class="zh">假設：商業配送保險約 £45/月（團體計劃）、充電約 £8/月；未顯示稅款預留——自僱騎手應預留淨收入 20–30% 作稅款。</span></div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>© 2026 ZEBIKE · zebike.space</div>
+    <div><span class="en">All plans subject to agreement terms and right-to-work verification. Illustrative pricing.</span><span class="zh">所有方案須符合合約條款及工作權限核實。價格僅作說明。</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var plans = {
+    starter: { pay: 79, upfront: 0, own: true,  months: 24, label: "Starter 入門 RTO £79/mo" },
+    pro:     { pay: 112, upfront: 0, own: true, months: 24, label: "Pro 專業 RTO £112/mo" },
+    flex:    { pay: 59, upfront: 0, own: false, months: 0, label: "Flex 彈性租 £59/mo" },
+    upfront: { pay: 0, upfront: 1299, own: true, months: 0, label: "Buy upfront 買斷 (Starter bike)" }
+  };
+  var fmt = function (n) { return "£" + Math.round(n).toLocaleString("en-GB"); };
+  function calc() {
+    var p = plans[document.getElementById("plan").value];
+    var h = +document.getElementById("hours").value;
+    var r = +document.getElementById("rate").value;
+    var city = document.getElementById("city").value;
+    document.getElementById("hoursVal").innerHTML = h + ' <span class="en">hrs</span><span class="zh">小時</span>';
+    document.getElementById("rateVal").textContent = "£" + r;
+
+    var grossW = h * r;
+    var grossM = grossW * 4.33;
+    var insurance = 45, charge = 8;
+    var payM = p.pay;
+    var netM = grossM - insurance - charge - payM;
+    var netH = netM / (h * 4.33);
+    var reserve = netM * 0.25;
+    var afterTax = netM - reserve;
+    var total24 = p.upfront > 0 ? p.upfront : p.pay * p.months;
+
+    var rows = "";
+    rows += '<div class="row"><span><span class="en">Gross monthly (online hours only)</span><span class="zh">每月毛收入（僅上線時數）</span></span><b>' + fmt(grossM) + '</b></div>';
+    rows += '<div class="row"><span><span class="en">Insurance (group scheme)</span><span class="zh">保險（團體計劃）</span></span><span class="neg">−' + fmt(insurance) + '</span></div>';
+    rows += '<div class="row"><span><span class="en">Charging</span><span class="zh">充電</span></span><span class="neg">−' + fmt(charge) + '</span></div>';
+    rows += '<div class="row"><span>' + p.label + '</span>' + (payM ? '<span class="neg">−' + fmt(payM) + '</span>' : '<span class="mut">' + (p.upfront ? fmt(p.upfront) + ' paid' : '—') + '</span>') + '</div>';
+    rows += '<div class="row"><span><span class="en">Net monthly (before tax reserve)</span><span class="zh">每月淨收入（未計稅）</span></span><span class="big ' + (netM > 0 ? "pos" : "neg") + '">' + fmt(netM) + '</span></div>';
+    rows += '<div class="row"><span><span class="en">Net per online hour</span><span class="zh">每上線小時淨收入</span></span><b class="' + (netH > 0 ? "pos" : "neg") + '">' + "£" + netH.toFixed(2) + '</b></div>';
+    rows += '<div class="row"><span><span class="en">Suggested tax reserve (25%)</span><span class="zh">建議稅款預留（25%）</span></span><span class="neg">−' + fmt(reserve) + '</span></div>';
+    rows += '<div class="row"><span><span class="en">Take-home monthly</span><span class="zh">每月到手</span></span><b>' + fmt(afterTax) + '</b></div>';
+    rows += '<div class="row"><span><span class="en">Ownership at month 24?</span><span class="zh">第 24 個月有業權？</span></span>' + (p.own ? '<b class="pos">Yes</b>' : '<b class="neg">No</b>') + '</div>';
+    if (p.own && p.months) rows += '<div class="row"><span><span class="en">Total paid over 24 months</span><span class="zh">24 個月總支出</span></span><b>' + fmt(total24) + '</b></div>';
+    document.getElementById("out").innerHTML = rows;
+  }
+  ["plan", "hours", "rate", "city"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener("input", calc); el.addEventListener("change", calc);
+  });
+  document.addEventListener("DOMContentLoaded", calc);
+})();
+</script>
+
+</body>
+</html>
