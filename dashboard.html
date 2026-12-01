@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rider Portal — ZEBIKE / RiderBank</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/cloud.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="bolt">⚡</span> ZEBIKE</a>
+    <div class="nav-links">
+      <div class="nav-item">
+        <span class="nav-label"><span class="en">Riders</span><span class="zh">騎手方案</span></span>
+        <div class="dropdown">
+          <a href="plans.html"><span class="en">Ride-to-Own Plans</span><span class="zh">租後購方案</span></a>
+          <a href="earnings.html"><span class="en">Earnings Calculator</span><span class="zh">收入計算器</span></a>
+          <a href="apply.html"><span class="en">Join &amp; Pre-Check</span><span class="zh">加入及預審</span></a>
+          <a href="dashboard.html"><span class="en">My Rider Portal</span><span class="zh">騎手專區</span></a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label"><span class="en">How it works</span><span class="zh">營運詳情</span></span>
+        <div class="dropdown">
+          <a href="operations.html"><span class="en">Operations &amp; Support</span><span class="zh">營運與支援</span></a>
+          <a href="business.html"><span class="en">Business Model</span><span class="zh">商業模式</span></a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="contact.html"><span class="en">Contact</span><span class="zh">聯絡我們</span></a></div>
+    </div>
+    <div class="nav-right">
+      <button class="lang-btn" onclick="ZEBIKE_LANG()">繁體中文</button>
+      <a class="btn ghost" href="apply.html"><span class="en">Pre-check</span><span class="zh">預審</span></a>
+    </div>
+  </div>
+</nav>
+
+<div class="page narrow">
+  <div class="hero" style="padding-top:40px;">
+    <div class="kicker"><span class="en">Secure rider portal · cloud-backed</span><span class="zh">安全騎手專區 · 雲端儲存</span></div>
+    <h1><span class="en">My <span class="hl">Rider Portal</span></span><span class="zh">我的<span class="hl">騎手專區</span></span></h1>
+    <p class="lead"><span class="en">Sign in with your phone number, save your RideScore pre-check, upload documents and track your application — all stored in your own private account.</span><span class="zh">以電話號碼登入，保存 RideScore 預審、上傳文件及追蹤申請——所有資料只存於你自己的私人帳戶。</span></p>
+  </div>
+
+  <!-- LOGIN -->
+  <section id="loginBox">
+    <div class="card">
+      <h3><span class="en">Sign in / register (SMS code)</span><span class="zh">登入／註冊（短訊驗證碼）</span></h3>
+      <p class="mut" style="font-size:13px;"><span class="en">International numbers accepted (UK + EU). No password needed.</span><span class="zh">接受國際號碼（英國 + 歐盟）。毋須密碼。</span></p>
+      <label style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px;">Phone · 電話</label>
+      <input id="phone" type="tel" placeholder="+44 7..." style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px 12px;font-size:14px;">
+      <label style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px;"><span class="en">Verification code</span><span class="zh">驗證碼</span></label>
+      <input id="code" type="text" inputmode="numeric" placeholder="000000" style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:10px 12px;font-size:14px;">
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;">
+        <button class="btn ghost" id="sendBtn" type="button"><span class="en">Get code</span><span class="zh">取得驗證碼</span></button>
+        <button class="btn" id="loginBtn" type="button"><span class="en">Sign in</span><span class="zh">登入</span></button>
+        <button class="btn ghost" id="outBtn" type="button" style="display:none;"><span class="en">Sign out</span><span class="zh">登出</span></button>
+      </div>
+      <p id="msg" class="mut" style="font-size:13px;margin-top:10px;"></p>
+    </div>
+  </section>
+
+  <!-- PORTAL -->
+  <section id="portal" style="display:none;">
+
+    <div class="card" style="margin-bottom:16px;">
+      <h3><span class="en">Account</span><span class="zh">帳戶</span></h3>
+      <p class="mut" id="who"></p>
+    </div>
+
+    <!-- PRE-CHECK FORM -->
+    <div class="card" style="margin-bottom:16px;">
+      <h3><span class="en">Save a RideScore pre-check</span><span class="zh">保存 RideScore 預審</span></h3>
+      <p class="mut" style="font-size:13px;"><span class="en">Preliminary indication only — not a credit decision. Final decision by your licensed local institution.</span><span class="zh">僅屬初步指示——並非信貸決定。最終由你所在地區的持牌機構決定。</span></p>
+      <div class="calc" style="grid-template-columns:1fr;margin-top:12px;">
+        <div>
+          <label><span class="en">Country</span><span class="zh">國家</span></label>
+          <select id="f_country"></select>
+          <label><span class="en">City</span><span class="zh">城市</span></label>
+          <input id="f_city" type="text" placeholder="London / Berlin / ...">
+          <label><span class="en">Platform</span><span class="zh">平台</span></label>
+          <select id="f_platform"><option>Deliveroo</option><option>Uber Eats</option><option>Just Eat</option><option>2+ apps / 多平台</option></select>
+          <label><span class="en">Platform tenure</span><span class="zh">平台年資</span></label>
+          <select id="f_tenure"><option value="0">&lt;4 weeks</option><option value="15">4w–3mo</option><option value="25" selected>3–6mo</option><option value="35">6mo+</option></select>
+          <label><span class="en">Weekly hours</span><span class="zh">每週時數</span></label>
+          <select id="f_hours"><option value="0">&lt;15</option><option value="10" selected>15–25</option><option value="18">25–40</option><option value="25">40+</option></select>
+          <label><span class="en">Income vs local reference</span><span class="zh">收入相對當地參考</span></label>
+          <select id="f_income"><option value="0">&lt;0.75×</option><option value="10" selected>0.75–1.5×</option><option value="18">1.5–2.5×</option><option value="25">2.5×+</option></select>
+          <label><span class="en">Local bank account + DD/SEPA?</span><span class="zh">當地戶口 + DD/SEPA？</span></label>
+          <select id="f_bank"><option value="5" selected>Yes</option><option value="0">No</option></select>
+          <label><span class="en">Local address 3+ months?</span><span class="zh">當地住址滿 3 個月？</span></label>
+          <select id="f_addr"><option value="5" selected>Yes</option><option value="0">No</option></select>
+          <label><span class="en">Past defaults?</span><span class="zh">過往違約？</span></label>
+          <select id="f_default"><option value="10" selected>None</option><option value="-20">Yes</option></select>
+          <label><span class="en">Work/residence documents?</span><span class="zh">工作／居留文件？</span></label>
+          <select id="f_rtw"><option value="5" selected>Yes</option><option value="0">No</option></select>
+        </div>
+        <div class="calc-out" id="f_preview"></div>
+      </div>
+      <button class="btn" id="saveAppBtn" type="button" style="margin-top:16px;"><span class="en">Save pre-check to my account</span><span class="zh">保存預審到我的帳戶</span></button>
+    </div>
+
+    <!-- APPLICATIONS -->
+    <div class="card" style="margin-bottom:16px;">
+      <h3><span class="en">My applications</span><span class="zh">我的申請</span></h3>
+      <div id="apps"></div>
+    </div>
+
+    <!-- DOCUMENTS -->
+    <div class="card" style="margin-bottom:16px;">
+      <h3><span class="en">Documents (private storage)</span><span class="zh">文件（私人儲存）</span></h3>
+      <p class="mut" style="font-size:13px;"><span class="en">PDF / JPG / PNG, max 5 MB each. Stored under your account only.</span><span class="zh">PDF／JPG／PNG，每個最多 5 MB。只儲存於你自己的帳戶。</span></p>
+      <label style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px;"><span class="en">Document type</span><span class="zh">文件類型</span></label>
+      <select id="docType"><option value="id">Photo ID / 證件</option><option value="work">Right to work / residence / 工作居留</option><option value="income">Proof of earnings / 收入證明</option><option value="other">Other / 其他</option></select>
+      <label style="display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px;">File</label>
+      <input id="docFile" type="file" accept=".pdf,.jpg,.jpeg,.png" style="color:var(--text);">
+      <button class="btn ghost" id="uploadBtn" type="button" style="margin-top:12px;"><span class="en">Upload</span><span class="zh">上傳</span></button>
+      <div id="docs" style="margin-top:16px;"></div>
+    </div>
+
+    <!-- PAYMENTS -->
+    <div class="card">
+      <h3><span class="en">Payment records</span><span class="zh">付款記錄</span></h3>
+      <div class="note warn" style="font-size:12px;"><span class="en">These are planning records only — no money is charged here. Connect a licensed payment provider before taking real payments.</span><span class="zh">此為規劃記錄——本頁不會收款。正式收款前須接入持牌支付服務。</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+        <select id="payPlan"><option value="Starter £79/mo">Starter £79/mo</option><option value="Pro £112/mo">Pro £112/mo</option><option value="Flex £59/mo">Flex £59/mo</option></select>
+        <input id="payAmount" type="number" value="79" min="0" style="width:100px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:8px;">
+        <select id="payCurrency"><option>GBP</option><option>EUR</option></select>
+        <button class="btn ghost" id="payBtn" type="button"><span class="en">Add record</span><span class="zh">加入記錄</span></button>
+      </div>
+      <div id="pays" style="margin-top:16px;"></div>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>© 2026 ZEBIKE · www.riderbank.space</div>
+    <div><span class="en">Private, per-user cloud storage. RideScore is not a credit decision.</span><span class="zh">私人雲端儲存，按用戶隔離。RideScore 並非信貸決定。</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var COUNTRIES = ["UK","AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","SE","ES"];
+  var sel = document.getElementById("f_country");
+  COUNTRIES.forEach(function (c) {
+    var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o);
+  });
+
+  var q = new URLSearchParams(location.search);
+  if (q.get("country")) sel.value = q.get("country");
+  if (q.get("city")) document.getElementById("f_city").value = q.get("city");
+  if (q.get("platform")) document.getElementById("f_platform").value = q.get("platform");
+  ["tenure","hours","income","bank","default","rtw"].forEach(function (k) {
+    var el = document.getElementById("f_" + k);
+    var v = q.get(k);
+    if (v !== null && Array.from(el.options).some(function (o) { return o.value === v; })) el.value = v;
+  });
+
+  var sent = null, session = null;
+  var $ = function (id) { return document.getElementById(id); };
+  function msg(t) { $("msg").textContent = t || ""; }
+
+  function scoreVals() {
+    return ["tenure","hours","income","bank","default","rtw"].map(function (k) { return +$("f_" + k).value; });
+  }
+  function preview() {
+    var v = scoreVals();
+    var t = v.reduce(function (a,b) { return a+b; }, 0);
+    var band = t >= 75 ? "green" : t >= 55 ? "blue" : t >= 40 ? "yellow" : "red";
+    var name = {green:"Green · full RTO path", blue:"Amber-green · deposit / Flex", yellow:"Flex first", red:"Re-check after 8 weeks"}[band];
+    $("f_preview").innerHTML =
+      '<div class="row"><span><b>RideScore</b></span><b style="color:' + (band === "green" ? "#00ba7c" : band === "red" ? "#f4212e" : band === "yellow" ? "#ffd400" : "#1d9bf0") + ';font-size:30px;">' + t + '/100</b></div>' +
+      '<div class="row"><span>' + name + '</span></div>' +
+      '<div class="note red" style="font-size:12px;">Not a credit decision or approval. Final decision by your local licensed institution.</div>';
+    return { total: t, band: band, plan: name };
+  }
+  ["f_tenure","f_hours","f_income","f_bank","f_default","f_rtw"].forEach(function (id) { $(id).addEventListener("change", preview); });
+  preview();
+
+  $("sendBtn").addEventListener("click", async function () {
+    msg("Sending code... / 傳送驗證碼中...");
+    try {
+      var phone = $("phone").value.trim();
+      if (phone.length < 6) throw new Error("Enter a valid phone number / 請輸入有效電話號碼");
+      sent = await zbSendOtp(phone);
+      msg("Code sent. Enter it above. / 驗證碼已送出，請輸入。");
+    } catch (e) { msg(zbErr(e)); }
+  });
+
+  $("loginBtn").addEventListener("click", async function () {
+    msg("Signing in... / 登入中...");
+    try {
+      if (!sent) throw new Error("Get a code first / 請先取得驗證碼");
+      await zbVerifyOtp($("phone").value.trim(), sent, $("code").value.trim());
+      session = await zbSession();
+      await enterPortal();
+    } catch (e) { msg(zbErr(e)); }
+  });
+
+  $("outBtn").addEventListener("click", async function () {
+    try { await zbSignOut(); location.reload(); } catch (e) { msg(zbErr(e)); }
+  });
+
+  async function enterPortal() {
+    if (!session) return;
+    $("loginBox").style.display = "none";
+    $("portal").style.display = "block";
+    $("outBtn").style.display = "inline-block";
+    $("who").textContent = (session.user && (session.user.name || session.user.phone || session.user.email)) || "Signed in / 已登入";
+    await Promise.all([loadApps(), loadDocs(), loadPays()]);
+  }
+
+  function rowsHtml(cols, rows, emptyText) {
+    if (!rows.length) return '<p class="mut">' + emptyText + '</p>';
+    var h = '<div class="tbl-wrap"><table><thead><tr>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join("") + '</tr></thead><tbody>';
+    rows.forEach(function (r) { h += '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join("") + '</tr>'; });
+    return h + '</tbody></table></div>';
+  }
+
+  async function loadApps() {
+    try {
+      var rows = await zbSelect("rider_applications", "id, country, city, platform, ridescore, band, status, created_at");
+      $("apps").innerHTML = rowsHtml(["ID","Country","City","Platform","RideScore","Band","Status","Created"],
+        rows.map(function (a) { return [a.id, a.country, a.city || "—", a.platform || "—", a.ridescore, a.band || "—", '<span class="badge yellow">' + a.status + '</span>', new Date(a.created_at).toLocaleDateString()]; }),
+        "No pre-check saved yet. / 尚未保存預審。");
+    } catch (e) { $("apps").innerHTML = '<p class="neg">' + zbErr(e) + '</p>'; }
+  }
+
+  async function loadDocs() {
+    try {
+      var rows = await zbSelect("rider_documents", "id, doc_type, file_name, file_path, created_at");
+      $("docs").innerHTML = rowsHtml(["Type","File","Uploaded","Link"],
+        rows.map(function (d) { return [d.doc_type, d.file_name || "—", new Date(d.created_at).toLocaleDateString(), '<a href="#" data-path="' + d.file_path + '" class="doclink">open / 開啟</a>']; }),
+        "No documents yet. / 尚未上傳文件。");
+      document.querySelectorAll(".doclink").forEach(function (a) {
+        a.addEventListener("click", async function (e) {
+          e.preventDefault();
+          try { window.open((await zbSignedUrl(a.dataset.path)).signedUrl || (await zbSignedUrl(a.dataset.path)).url, "_blank"); }
+          catch (err) { msg(zbErr(err)); }
+        });
+      });
+    } catch (e) { $("docs").innerHTML = '<p class="neg">' + zbErr(e) + '</p>'; }
+  }
+
+  async function loadPays() {
+    try {
+      var rows = await zbSelect("rider_payments", "id, plan, amount, currency, status, created_at");
+      $("pays").innerHTML = rowsHtml(["Plan","Amount","Currency","Status","Created"],
+        rows.map(function (p) { return [p.plan, p.amount, p.currency, '<span class="badge blue">' + p.status + '</span>', new Date(p.created_at).toLocaleDateString()]; }),
+        "No records. / 暫無記錄。");
+    } catch (e) { $("pays").innerHTML = '<p class="neg">' + zbErr(e) + '</p>'; }
+  }
+
+  $("saveAppBtn").addEventListener("click", async function () {
+    try {
+      var s = preview();
+      var v = scoreVals();
+      var rec = await zbInsert("rider_applications", {
+        country: $("f_country").value, city: $("f_city").value.trim(), platform: $("f_platform").value,
+        tenure: v[0], hours: v[1], income: v[2], bank: v[3], addr: v[4], defaults: v[5], rtw: v[6],
+        ridescore: s.total, band: s.band, recommended_plan: s.plan, status: "pre_check"
+      });
+      msg("Saved. ID: " + rec.id);
+      await loadApps();
+    } catch (e) { msg(e.message === "SIGN_IN_REQUIRED" ? "Please sign in first / 請先登入" : zbErr(e)); }
+  });
+
+  $("uploadBtn").addEventListener("click", async function () {
+    try {
+      await zbUploadDoc($("docFile").files[0], $("docType").value, null);
+      msg("Uploaded / 已上傳");
+      $("docFile").value = "";
+      await loadDocs();
+    } catch (e) { msg(zbErr(e)); }
+  });
+
+  $("payBtn").addEventListener("click", async function () {
+    try {
+      await zbInsert("rider_payments", {
+        plan: $("payPlan").value, amount: +$("payAmount").value,
+        currency: $("payCurrency").value, cycle: "monthly", status: "recorded"
+      });
+      msg("Record added (no charge) / 記錄已加入（未收款）");
+      await loadPays();
+    } catch (e) { msg(zbErr(e)); }
+  });
+
+  document.addEventListener("DOMContentLoaded", async function () {
+    try {
+      session = await zbSession();
+      if (session) await enterPortal();
+    } catch (e) { msg(zbErr(e)); }
+  });
+})();
+</script>
+
+</body>
+</html>

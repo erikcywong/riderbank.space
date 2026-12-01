@@ -19,6 +19,7 @@
           <a href="plans.html"><span class="en">Ride-to-Own Plans</span><span class="zh">租後購方案</span><span class="dd-sub"><span class="en">24 months, own it at the end</span><span class="zh">24個月期滿擁有</span></span></a>
           <a href="earnings.html"><span class="en">Earnings Calculator</span><span class="zh">收入計算器</span><span class="dd-sub"><span class="en">See your real net hourly pay</span><span class="zh">計算真實淨時薪</span></span></a>
           <a href="apply.html"><span class="en">Join &amp; Pre-Check</span><span class="zh">加入及預審</span><span class="dd-sub"><span class="en">2-minute RideScore · UK &amp; EU</span><span class="zh">2 分鐘 RideScore · 英國及歐盟</span></span></a>
+          <a href="dashboard.html"><span class="en">My Rider Portal</span><span class="zh">騎手專區</span><span class="dd-sub"><span class="en">Login · saved applications · documents</span><span class="zh">登入 · 申請記錄 · 文件</span></span></a>
         </div>
       </div>
       <div class="nav-item">
@@ -243,7 +244,8 @@
         '<span class="zh">' + m.regimeZh + '<br>徵信來源：' + m.bureau + '<br>收入核證：' + m.routeZh + '<br>文件：' + m.docZh + '</span>' +
       '</div>' +
       '<div class="note red" style="font-size:12px;"><span class="en"><b>Not approved.</b> This is a preliminary indication based on your own answers. No bureau search has been run. Only the licensed financial institution in ' + m.en + ' can approve or decline and set final terms, under applicable local law.</span><span class="zh"><b>未經批核。</b>此為基於你自報資料的初步指示，尚未進行任何徵信查詢。只有 ' + m.zh + ' 的持牌金融機構可根據適用地法規批准、拒絕及訂定最終條款。</span></div>' +
-      '<a class="btn" style="margin-top:14px;display:block;text-align:center;" target="_blank" href="' + W + encodeURIComponent(msg) + '"><span class="en">💬 Send result via WhatsApp</span><span class="zh">💬 經 WhatsApp 發送結果</span></a>';
+      '<a class="btn" style="margin-top:14px;display:block;text-align:center;" target="_blank" href="' + W + encodeURIComponent(msg) + '"><span class="en">💬 Send result via WhatsApp</span><span class="zh">💬 經 WhatsApp 發送結果</span></a>' +
+      '<a class="btn ghost" style="margin-top:10px;display:block;text-align:center;" href="dashboard.html?country=' + encodeURIComponent(sel.value) + '&score=' + total + '&band=' + band + '&plan=' + encodeURIComponent(planEn) + '"><span class="en">💾 Save to my rider portal</span><span class="zh">💾 保存到我的騎手專區</span></a>';
   }
 
   sel.addEventListener("change", score);
