@@ -241,7 +241,12 @@
       document.querySelectorAll(".doclink").forEach(function (a) {
         a.addEventListener("click", async function (e) {
           e.preventDefault();
-          try { window.open((await zbSignedUrl(a.dataset.path)).signedUrl || (await zbSignedUrl(a.dataset.path)).url, "_blank"); }
+          try {
+            var u = await zbSignedUrl(a.dataset.path);
+            var url = (u && (u.signedUrl || u.url || u.signed_url)) || null;
+            if (!url) throw new Error("Signed URL unavailable / 無法取得連結");
+            window.open(url, "_blank");
+          }
           catch (err) { msg(zbErr(err)); }
         });
       });
