@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="assets/css/style.css">
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/cloud.js"></script>
+<script src="assets/js/stripe.js"></script>
+<script src="assets/js/credit-adapter.js"></script>
 </head>
 <body>
 
@@ -122,10 +124,45 @@
       <div id="docs" style="margin-top:16px;"></div>
     </div>
 
-    <!-- PAYMENTS -->
+    <!-- STRIPE SUBSCRIPTION -->
+    <div class="card" style="margin-bottom:16px;">
+      <h3><span class="en">Subscribe with Stripe</span><span class="zh">以 Stripe 訂閱付款</span></h3>
+      <div id="stripeStatus" class="note warn" style="font-size:12px;"></div>
+      <p class="mut" style="font-size:13px;"><span class="en">Secure monthly Direct Debit / card subscription. You cancel anytime in Stripe. Payments are processed by Stripe — ZEBIKE never stores your card details.</span><span class="zh">安全月付（Direct Debit／信用卡訂閱）。可隨時在 Stripe 取消。款項由 Stripe 處理——ZEBIKE 絕不儲存你的卡資料。</span></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center;">
+        <select id="subPlan">
+          <option value="starter">Starter — £79/mo · city bike</option>
+          <option value="pro">Pro — £112/mo · cargo bike</option>
+          <option value="flex">Flex — £59/mo · rent only</option>
+        </select>
+        <button class="btn" id="subBtn" type="button"><span class="en">Subscribe →</span><span class="zh">訂閱 →</span></button>
+      </div>
+      <p class="mut" id="subMsg" style="font-size:12px;margin-top:8px;"></p>
+    </div>
+
+    <!-- CREDIT / OPEN BANKING AUTHORIZATION -->
+    <div class="card" style="margin-bottom:16px;">
+      <h3><span class="en">Credit &amp; income verification</span><span class="zh">征信及收入核證</span></h3>
+      <div class="note red" style="font-size:12px;"><span class="en">Pre-check only — NOT a credit decision or approval. No credit-file search or Open Banking call is made unless you explicitly consent and a licensed provider is connected. Mock results are simulated and flagged.</span><span class="zh">只作初步預審——並非信貸決定或批核。除非你明確同意並已接入持牌機構，否則不會查征信或進行 Open Banking 调用。模擬結果均會標示。</span></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center;">
+        <select id="creditProvider">
+          <option value="mock">Demo / Mock (simulated)</option>
+          <option value="truelayer">TrueLayer (Open Banking)</option>
+          <option value="plaid">Plaid (Open Banking)</option>
+          <option value="experian">Experian (UK/IE credit agency)</option>
+          <option value="schufa">SCHUFA (Germany)</option>
+        </select>
+        <select id="creditCountry"><option value="UK">UK</option><option value="DE">DE</option><option value="FR">FR</option><option value="ES">ES</option><option value="IT">IT</option><option value="NL">NL</option><option value="IE">IE</option></select>
+        <button class="btn ghost" id="creditBtn" type="button"><span class="en">Start authorization</span><span class="zh">開始授權</span></button>
+      </div>
+      <p class="mut" id="creditMsg" style="font-size:12px;margin-top:8px;"></p>
+      <div id="creditResult" style="margin-top:10px;"></div>
+    </div>
+
+    <!-- PAYMENTS (planning records) -->
     <div class="card">
-      <h3><span class="en">Payment records</span><span class="zh">付款記錄</span></h3>
-      <div class="note warn" style="font-size:12px;"><span class="en">These are planning records only — no money is charged here. Connect a licensed payment provider before taking real payments.</span><span class="zh">此為規劃記錄——本頁不會收款。正式收款前須接入持牌支付服務。</span></div>
+      <h3><span class="en">Payment records (planning)</span><span class="zh">付款記錄（規劃用）</span></h3>
+      <div class="note warn" style="font-size:12px;"><span class="en">Manual planning records — these do NOT charge money. Use the Stripe button above for real subscriptions.</span><span class="zh">手動規劃記錄——不會扣款。正式訂閱請用上方 Stripe 按鈕。</span></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
         <select id="payPlan"><option value="Starter £79/mo">Starter £79/mo</option><option value="Pro £112/mo">Pro £112/mo</option><option value="Flex £59/mo">Flex £59/mo</option></select>
         <input id="payAmount" type="number" value="79" min="0" style="width:100px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:8px;">
@@ -213,7 +250,7 @@
     $("portal").style.display = "block";
     $("outBtn").style.display = "inline-block";
     $("who").textContent = (session.user && (session.user.name || session.user.phone || session.user.email)) || "Signed in / 已登入";
-    await Promise.all([loadApps(), loadDocs(), loadPays()]);
+    await Promise.all([loadApps(), loadDocs(), loadPays(), loadCredit()]);
   }
 
   function rowsHtml(cols, rows, emptyText) {
@@ -295,6 +332,88 @@
       await loadPays();
     } catch (e) { msg(zbErr(e)); }
   });
+
+  // STRIPE SUBSCRIPTION
+  function stripeStatus() {
+    var el = $("stripeStatus");
+    if (typeof window.zbStripeConfigured === "function" && zbStripeConfigured()) {
+      var live = ZB_STRIPE_CONFIG.publishableKey.indexOf("pk_live_") === 0;
+      el.className = "note " + (live ? "" : "warn");
+      el.textContent = live
+        ? "LIVE mode — real charges apply. / 正式模式——將實際扣款。"
+        : "TEST mode — use Stripe test card 4242 4242 4242 4242. No real money moves. / 測試模式——用測試卡 4242...，不會實際扣款。";
+    } else {
+      el.className = "note warn";
+      el.textContent = "Stripe not configured yet — fill pk_test_ and price IDs in assets/js/stripe.js. / 尚未設定 Stripe——請在 assets/js/stripe.js 填入金鑰及價格 ID。";
+    }
+  }
+  stripeStatus();
+
+  $("subBtn").addEventListener("click", async function () {
+    try {
+      if (!session) throw new Error("Please sign in first / 請先登入");
+      var plan = $("subPlan").value;
+      var email = (session.user && session.user.email) || "";
+      $("subMsg").textContent = "Redirecting to secure Stripe checkout... / 正在前往安全 Stripe 付款頁...";
+      // Save an intent record before leaving the page.
+      var amt = { starter: 79, pro: 112, flex: 59 }[plan];
+      await zbInsert("rider_payments", {
+        plan: plan, amount: amt, currency: "GBP", cycle: "monthly", status: "checkout_started"
+      });
+      await zbStripeCheckout(plan, email);
+    } catch (e) { $("subMsg").textContent = zbErr(e); }
+  });
+
+  // Handle return from Stripe
+  (function () {
+    var pq = new URLSearchParams(location.search);
+    if (pq.get("pay") === "success") {
+      var sid = pq.get("session_id") || "";
+      $("subMsg").textContent = "Checkout completed — subscription is being activated. Session " + sid.slice(0, 18) + "… / 付款完成——訂閱啟動中。";
+    } else if (pq.get("pay") === "cancel") {
+      $("subMsg").textContent = "Checkout cancelled — no charge was made. / 已取消付款——沒有扣款。";
+    }
+  })();
+
+  // CREDIT / OPEN BANKING AUTHORIZATION
+  $("creditBtn").addEventListener("click", async function () {
+    try {
+      if (!session) throw new Error("Please sign in first / 請先登入");
+      var provider = $("creditProvider").value;
+      var country = $("creditCountry").value;
+      var appRef = null;
+      var auth = await zbCreditAuthorize(provider, country, appRef);
+      var report = await zbCreditReport(auth, country);
+      // Persist result
+      await zbInsert("credit_checks", {
+        provider: provider, country: country,
+        authorization_id: auth.authorizationId || null,
+        consent_status: auth.consentStatus || "pending",
+        report_status: report.isMock ? "mock" : "returned",
+        raw_score: report.rawScore, normalized_score: report.normalizedScore,
+        band: report.band, result_summary: report.summary, is_mock: report.isMock
+      });
+      var color = report.band === "green" ? "#00ba7c" : report.band === "red" ? "#f4212e" : report.band === "yellow" ? "#ffd400" : "#1d9bf0";
+      $("creditResult").innerHTML =
+        '<div class="note ' + (report.isMock ? "warn" : "") + '">' +
+        (report.isMock ? "⚠️ MOCK / 模擬 — not a real credit check / 並非真實征信<br>" : "") +
+        "<b>" + (report.provider || provider) + "</b> · " + country + "<br>" +
+        '<span style="font-size:26px;color:' + color + ';">' + report.normalizedScore + "/100</span> · " + (report.band || "—") +
+        "<br><span class='mut'>" + report.summary + "</span></div>";
+      $("creditMsg").textContent = "Result saved to your account. / 結果已儲存到你的帳戶。";
+      await loadCredit();
+    } catch (e) { $("creditMsg").textContent = zbErr(e); }
+  });
+
+  async function loadCredit() {
+    try {
+      var rows = await zbSelect("credit_checks", "provider, country, normalized_score, band, is_mock, created_at");
+      if (!rows.length) return;
+      $("creditResult").innerHTML += '<div style="margin-top:12px;">' + rowsHtml(["Provider","Country","Score","Band","Mock","Date"],
+        rows.slice(0, 5).map(function (c) { return [c.provider, c.country, c.normalized_score, c.band || "—", c.is_mock ? "YES" : "no", new Date(c.created_at).toLocaleDateString()]; }),
+        "") + "</div>";
+    } catch (e) { /* non-critical */ }
+  }
 
   document.addEventListener("DOMContentLoaded", async function () {
     try {
