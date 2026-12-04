@@ -79,11 +79,12 @@
 
         <label><span class="en">1. Platform tenure (rider account age)</span><span class="zh">1. 平台年資（騎手帳戶年期）</span></label>
         <select id="tenure">
-          <option value="0">Not yet a rider / 未做騎手 — 少於 4 週</option>
+          <option value="10" selected>Registered / onboarding / on waiting list — 已註冊／已完成培訓／派單排隊中</option>
           <option value="15">4 週 – 3 個月 (4wks–3mo)</option>
-          <option value="25" selected>3 – 6 個月 (3–6 mo)</option>
+          <option value="25">3 – 6 個月 (3–6 mo)</option>
           <option value="35">6 個月或以上 (6mo+)</option>
         </select>
+        <p class="mut" style="font-size:12px;"><span class="en">Brand new? You can still qualify — see the alternative entry routes below. A platform account in onboarding counts; you don't need 4 weeks of earnings to start.</span><span class="zh">完全新手？一樣有得入——見下方「替代准入路徑」。已註冊／培訓中的帳戶都計數；唔使等 4 週收入先可以開始。</span></p>
         <label><span class="en">2. Weekly online hours</span><span class="zh">2. 每週上線時數</span></label>
         <select id="hours">
           <option value="0">少於 15 小時 (<15)</option>
@@ -123,6 +124,19 @@
       <div class="card calc-out" id="result"></div>
     </div>
     <div class="note warn"><b><span class="en">Compliance:</span><span class="zh">合規：</span></b> <span class="en">RideScore is an in-house, self-declared preliminary assessment. It performs no credit-file search, no Open Banking call and no bureau query. A formal decision, if you proceed, is made only by a licensed lender/broker under your local regime (UK: FCA consumer-credit authorisation / CCA 1974; EU: Consumer Credit Directive 2023/2225/EU as transposed nationally, plus PSD2/Open Banking and local credit-bureau rules). We never see your bank password.</span><span class="zh">RideScore 係自建、基於自報資料的初步評測，不會查征信、不會進行 Open Banking 調用、不會向局方提交查詢。正式決定只有在你繼續並經由當地持牌機構按本地規管作出（英國：FCA 消費信貸授權／CCA 1974；歐盟：消費信貸指令 2023/2225/EU 及各地轉化法，加上 PSD2／Open Banking 及當地徵信規則）。我們絕不會看到你的銀行密碼。</span></div>
+  </section>
+
+  <!-- ALTERNATIVE ENTRY ROUTES -->
+  <section>
+    <h2><span class="en">Brand new? Four ways in — no 4-week catch-22</span><span class="zh">完全新手？四條路入場——唔使「先騎 4 週」嘅死結</span></h2>
+    <p class="lead"><span class="en">The old catch-22 — "first ride for 4 weeks to qualify for a bike" — is removed. If you have zero platform history, pick any alternative route below. All routes still require right-to-work 證明 and a licensed institution's final decision; none is an approval.</span><span class="zh">舊日嘅死結——「要先騎 4 週先可以攞車」——已經取消。如果你完全無平台記錄，喺下面揀任何一條替代路徑。所有路徑仍需核實工作權限及持牌機構最終決定；冇一條係批核。</span></p>
+    <div class="grid g2">
+      <div class="card"><div class="icon">🧑‍🎓</div><h3><span class="en">Route A · Onboarding proof</span><span class="zh">路徑 A · 註冊／培訓證明</span></h3><p class="mut"><span class="en">Deliveroo/Uber Eats/Just Eat account created, onboarding or training completed, or on the rider waiting list (common in London). A screenshot of "account pending activation" replaces 4 weeks of earnings for the preliminary check.</span><span class="zh">已開設 Deliveroo／Uber Eats／Just Eat 帳戶、完成培訓、或喺騎手輪候名單（倫敦常見）。「帳戶待激活」嘅截圖可喺預審取代 4 週收入記錄。</span></p></div>
+      <div class="card"><div class="icon">🛵</div><h3><span class="en">Route B · Flex trial first</span><span class="zh">路徑 B · 先試彈性租</span></h3><p class="mut"><span class="en">Rent Flex at £59/mo (4-week notice), build 2–3 months of real payment and platform history, then move to Starter/Pro. Up to 3 months' Flex rent is credited to your first instalment — you never pay twice for the same period.</span><span class="zh">先以 £59/月試租（4 週通知），建立 2–3 個月真實供款及平台記錄，再轉入門／專業。最多 3 個月 Flex 租金可抵扣首期——同一時段唔會收你兩次錢。</span></p></div>
+      <div class="card"><div class="icon">🤝</div><h3><span class="en">Route C · Community guarantor</span><span class="zh">路徑 C · 社群擔保人</span></h3><p class="mut"><span class="en">A HK community organisation, church, or an existing ZEBIKE rider in good standing vouches for you. This is a character reference for the preliminary check only — the licensed institution still runs its own checks.</span><span class="zh">由港人社區組織、教會、或信譽良好嘅現有 ZEBIKE 騎手作擔保。呢個只係預審用嘅品格證明——持牌機構仍會自行審核。</span></p></div>
+      <div class="card"><div class="icon">💷</div><h3><span class="en">Route D · Higher first instalment</span><span class="zh">路徑 D · 提高首期</span></h3><p class="mut"><span class="en">Put down a larger first instalment (e.g. 3–6 months upfront) to offset the missing history. Reduces the institution's exposure and is often the fastest route for new arrivals with savings but no local record.</span><span class="zh">繳付較大首期（例如預付 3–6 個月）以抵銷欠缺嘅記錄。降低機構風險，對有積蓄但無當地記錄嘅新移民通常最快。</span></p></div>
+    </div>
+    <div class="note"><span class="en">Whichever route you take: right-to-work rights must still be evidenced, and the final credit decision belongs solely to the licensed financial institution. We do not bypass any legal check.</span><span class="zh">無論揀邊條路：工作權限仍必須提供證明，最終信貸決定只屬持牌金融機構。我哋唔會繞過任何法定審查。</span></div>
   </section>
 
   <!-- LOCAL FRAMEWORKS -->
@@ -225,9 +239,9 @@
       en = "Build a local payment track record first. This is a suggestion, not a decline or an approval.";
       zh = "先建立當地繳費記錄。呢個係建議，唔係拒絕亦唔係批核。";
     } else {
-      band = "red"; planEn = "Re-run after 8 weeks of local platform earnings"; planZh = "有 8 週當地平台收入記錄後再測";
-      en = "Not ready yet for an instalment-purchase indication. Keep riding and re-check later — this is not a formal decline.";
-      zh = "暫未適合分期購買預審。繼續騎，之後再測——呢個唔係正式拒絕。";
+      band = "red"; planEn = "Flex rental trial — build a local record, then re-score"; planZh = "先試彈性租——建立當地記錄後再評";
+      en = "Not ready for an instalment indication yet — but not a dead end. Start with Flex (£59/mo, 4-week notice), build 2–3 months of local payment and platform history, then re-score. This is not a formal decline.";
+      zh = "暫未適合分期預審——但唔係死路。先試彈性租（£59/月，4 週通知），建立 2–3 個月當地供款及平台記錄，再重新評測。呢個唔係正式拒絕。";
     }
 
     var barColor = band === "green" ? "#00ba7c" : band === "red" ? "#f4212e" : band === "yellow" ? "#ffd400" : "#1d9bf0";

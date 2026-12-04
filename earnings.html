@@ -68,6 +68,9 @@
         <label><span class="en">Hours online / week</span><span class="zh">每週上線時數</span></label>
         <input type="range" id="hours" min="10" max="70" value="35">
         <div class="range-val" id="hoursVal">35 <span class="en">hrs</span><span class="zh">小時</span></div>
+        <label><span class="en">Active-delivery share (%)</span><span class="zh">實際送單比例（%）</span></label>
+        <input type="range" id="active" min="30" max="95" value="65">
+        <div class="range-val" id="activeVal">65%</div>
         <label><span class="en">City</span><span class="zh">城市</span></label>
         <select id="city">
           <option value="london"><span class="en">London (high density)</span><span class="zh">倫敦（高單量）</span></option>
@@ -130,8 +133,8 @@
 (function () {
   // 2026/27 research midpoints (gross £/online-hr) and fixed costs £/month
   var V = {
-    ebike:  { lo: 10, hi: 16, ins: 45, charge: 8,  fuel: 0,  other: 15 },
-    bicycle:{ lo: 8,  hi: 14, ins: 20, charge: 0,  fuel: 0,  other: 10 },
+    ebike:  { lo: 10, hi: 16, ins: 8,  charge: 8,  fuel: 0,  other: 15 },
+    bicycle:{ lo: 8,  hi: 14, ins: 5,  charge: 0,  fuel: 0,  other: 10 },
     moped:  { lo: 10, hi: 16, ins: 90, charge: 0,  fuel: 70, other: 30 },
     car:    { lo: 11, hi: 18, ins: 130,charge: 0,  fuel: 160,other: 60, londonPenalty: 700 }
   };
@@ -141,10 +144,12 @@
   function calc() {
     var v = V[document.getElementById("vehicle").value];
     var h = +document.getElementById("hours").value;
+    var active = +document.getElementById("active").value;
     var city = document.getElementById("city").value;
     var peak = document.getElementById("peak").value === "yes";
     var multi = document.getElementById("multi").value === "multi";
     document.getElementById("hoursVal").innerHTML = h + ' <span class="en">hrs</span><span class="zh">小時</span>';
+    document.getElementById("activeVal").textContent = active + "%";
 
     // rate within lo..hi band, modifiers
     var mid = (v.lo + v.hi) / 2;
@@ -153,7 +158,9 @@
     if (city === "london") mid *= 1.05;
     mid = Math.min(mid, v.hi * 1.15);
 
-    var grossW = h * mid, grossM = grossW * 4.33;
+    // "mid" is the platform-quoted ACTIVE-delivery rate; waiting time is unpaid.
+    var activeH = h * active / 100;
+    var grossW = activeH * mid, grossM = grossW * 4.33;
     var costs = v.ins + v.charge + v.fuel + v.other;
     if (city === "london" && v.londonPenalty) costs += v.londonPenalty;
     var netM = grossM - costs;
@@ -162,11 +169,13 @@
     var yearly = netM * 12;
 
     document.getElementById("out").innerHTML =
-      '<div class="row"><span><span class="en">Effective gross rate / online hour</span><span class="zh">有效毛時薪／上線小時</span></span><b>£' + mid.toFixed(2) + '</b></div>' +
+      '<div class="row"><span><span class="en">Active delivery hours / week</span><span class="zh">每週活躍送單時數</span></span><b>' + activeH.toFixed(1) + ' <span class="en">h</span><span class="zh">小時</span></b></div>' +
+      '<div class="row"><span><span class="en">Platform-quoted rate / ACTIVE hour</span><span class="zh">平台報稱時薪／活躍小時</span></span><b>£' + mid.toFixed(2) + '</b></div>' +
       '<div class="row"><span><span class="en">Gross weekly / monthly</span><span class="zh">毛收入（週／月）</span></span><b>' + fmt(grossW) + ' / ' + fmt(grossM) + '</b></div>' +
       '<div class="row"><span><span class="en">Running costs / month (insurance, fuel/charging, wear)</span><span class="zh">每月營運成本（保險、油電、損耗）</span></span><span class="neg">−' + fmt(costs) + '</span></div>' +
       '<div class="row"><span><span class="en">Net monthly</span><span class="zh">每月淨收入</span></span><span class="big ' + (netM > 0 ? "pos" : "neg") + '">' + fmt(netM) + '</span></div>' +
-      '<div class="row"><span><span class="en">Net per online hour</span><span class="zh">每上線小時淨收入</span></span><b class="' + (netH > 0 ? "pos" : "neg") + '">£' + netH.toFixed(2) + '</b></div>' +
+      '<div class="row"><span><span class="en">Net per ACTIVE hour</span><span class="zh">每活躍小時淨收入</span></span><b>£' + (netM / (activeH * 4.33)).toFixed(2) + '</b></div>' +
+      '<div class="row"><span><span class="en">Net per ONLINE hour (the honest number)</span><span class="zh">每上線小時淨收入（誠實數字）</span></span><b class="' + (netH > 0 ? "pos" : "neg") + '">£' + netH.toFixed(2) + '</b></div>' +
       '<div class="row"><span><span class="en">Tax reserve (25%) → take-home</span><span class="zh">稅款預留（25%）→ 到手</span></span><b>' + fmt(reserve) + ' → ' + fmt(netM - reserve) + '</b></div>' +
       '<div class="row"><span><span class="en">Net profit / year (before tax)</span><span class="zh">年淨利潤（稅前）</span></span><b class="pos">' + fmt(yearly) + '</b></div>';
     drawChart(city);
@@ -204,7 +213,7 @@
     });
   }
 
-  ["vehicle", "hours", "city", "peak", "multi"].forEach(function (id) {
+  ["vehicle", "hours", "active", "city", "peak", "multi"].forEach(function (id) {
     var el = document.getElementById(id);
     el.addEventListener("input", calc); el.addEventListener("change", calc);
   });
