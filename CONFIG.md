@@ -5,11 +5,11 @@
 
 ---
 
-## 1. Stripe — real subscriptions
+## 1. Stripe — real instalments
 
 ### 1.1 What is already built
 - `assets/js/stripe.js` — loads Stripe.js (v3) and starts a **client-only Checkout** in
-  `subscription` mode. Three plans: Starter £79/mo, Pro £112/mo, Flex £59/mo.
+  `instalment` mode. Three plans: Starter £60/mo × 24, Pro £90/mo × 24, Flex £59/mo rental.
 - `dashboard.html` — "Subscribe with Stripe" card. On click, it:
   1. writes a `rider_payments` row with `status = checkout_started`, then
   2. redirects to Stripe Checkout; on return it reads `?pay=success|cancel&session_id=...`.
@@ -21,19 +21,19 @@
    - Test: `pk_test_...` / Live: `pk_live_...`
    - Paste into `assets/js/stripe.js` → `CONFIG.publishableKey`.
 3. **Product catalog** → create three **recurring monthly** prices (GBP):
-   - Starter £79/mo, Pro £112/mo, Flex £59/mo.
+   - Starter £60/mo × 24, Pro £90/mo × 24, Flex £59/mo rental.
    - Copy each `price_...` id into `CONFIG.prices.{starter,pro,flex}`.
    - (Alternative) Create **Payment Links** in Stripe Dashboard and paste them into
      `CONFIG.paymentLinks` — this bypasses price IDs entirely and is the simplest path.
 4. Test with card `4242 4242 4242 4242`, any expiry, CVC 123.
 5. For live: switch to `pk_live_...` **and** live price ids / live payment links.
-6. In Stripe Dashboard → **Settings → Billing → Subscriptions**, set:
+6. In Stripe Dashboard → **Settings → Billing → Instalments**, set:
    - `success_url` / `cancel_url` are already passed in code;
    - enable "Save payment method" for renewals;
    - configure dunning (retry) and cancellation rules to match `operations.html`.
 
 ### 1.3 What needs a backend (optional but recommended for production)
-Client-only Checkout cannot verify webhooks or reliably sync subscription lifecycle
+Client-only Checkout cannot verify webhooks or reliably sync instalment lifecycle
 (renewals, failures, cancellations) back to your DB. For full automation you need a
 backend endpoint that:
 - creates Checkout Sessions server-side (holds `sk_test_/sk_live_` as an env var), and
@@ -41,14 +41,14 @@ backend endpoint that:
 
 Webhook events to handle:
 ```
-checkout.session.completed      -> set status='active', save stripe_customer_id / subscription_id
-customer.subscription.updated   -> sync status (active / past_due / canceled)
-customer.subscription.deleted   -> set status='canceled'
+checkout.session.completed      -> set status='active', save stripe_customer_id / instalment_id
+customer.instalment.updated   -> sync status (active / past_due / canceled)
+customer.instalment.deleted   -> set status='canceled'
 invoice.payment_failed          -> set stripe_status='past_due' -> trigger operations.html overdue ladder
 ```
 
 A ready-to-adapt Node/Express handler is included in `BACKEND-EXAMPLE.md` (same repo).
-DB columns already exist: `stripe_customer_id`, `stripe_subscription_id`,
+DB columns already exist: `stripe_customer_id`, `stripe_instalment_id`,
 `stripe_checkout_session_id`, `stripe_payment_intent_id`, `stripe_status`.
 
 > ⚠️ **Never commit a secret key (`sk_...`).** Keep it in a backend environment variable.

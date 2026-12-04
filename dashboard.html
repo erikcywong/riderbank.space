@@ -19,7 +19,7 @@
       <div class="nav-item">
         <span class="nav-label"><span class="en">Riders</span><span class="zh">騎手方案</span></span>
         <div class="dropdown">
-          <a href="plans.html"><span class="en">Ride-to-Own Plans</span><span class="zh">租後購方案</span></a>
+          <a href="plans.html"><span class="en">Instalment Plans</span><span class="zh">分期購買方案</span></a>
           <a href="earnings.html"><span class="en">Earnings Calculator</span><span class="zh">收入計算器</span></a>
           <a href="apply.html"><span class="en">Join &amp; Pre-Check</span><span class="zh">加入及預審</span></a>
           <a href="dashboard.html"><span class="en">My Rider Portal</span><span class="zh">騎手專區</span></a>
@@ -128,11 +128,11 @@
     <div class="card" style="margin-bottom:16px;">
       <h3><span class="en">Subscribe with Stripe</span><span class="zh">以 Stripe 訂閱付款</span></h3>
       <div id="stripeStatus" class="note warn" style="font-size:12px;"></div>
-      <p class="mut" style="font-size:13px;"><span class="en">Secure monthly Direct Debit / card subscription. You cancel anytime in Stripe. Payments are processed by Stripe — ZEBIKE never stores your card details.</span><span class="zh">安全月付（Direct Debit／信用卡訂閱）。可隨時在 Stripe 取消。款項由 Stripe 處理——ZEBIKE 絕不儲存你的卡資料。</span></p>
+      <p class="mut" style="font-size:13px;"><span class="en">Secure monthly Direct Debit / card instalment payments. Payments are processed by Stripe — ZEBIKE never stores your card details. Settle early from month 6 by paying the outstanding principal.</span><span class="zh">安全月付分期（Direct Debit／信用卡）。款項由 Stripe 處理——ZEBIKE 絕不儲存你的卡資料。第 6 個月起可付清未償本金提早結清。</span></p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center;">
         <select id="subPlan">
-          <option value="starter">Starter — £79/mo · city bike</option>
-          <option value="pro">Pro — £112/mo · cargo bike</option>
+          <option value="starter">Starter — £60/mo × 24 · cash £1,299</option>
+          <option value="pro">Pro — £90/mo × 24 · cash £1,899</option>
           <option value="flex">Flex — £59/mo · rent only</option>
         </select>
         <button class="btn" id="subBtn" type="button"><span class="en">Subscribe →</span><span class="zh">訂閱 →</span></button>
@@ -164,7 +164,7 @@
       <h3><span class="en">Payment records (planning)</span><span class="zh">付款記錄（規劃用）</span></h3>
       <div class="note warn" style="font-size:12px;"><span class="en">Manual planning records — these do NOT charge money. Use the Stripe button above for real subscriptions.</span><span class="zh">手動規劃記錄——不會扣款。正式訂閱請用上方 Stripe 按鈕。</span></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
-        <select id="payPlan"><option value="Starter £79/mo">Starter £79/mo</option><option value="Pro £112/mo">Pro £112/mo</option><option value="Flex £59/mo">Flex £59/mo</option></select>
+        <select id="payPlan"><option value="Starter £60/mo">Starter £60/mo</option><option value="Pro £90/mo">Pro £90/mo</option><option value="Flex £59/mo">Flex £59/mo</option></select>
         <input id="payAmount" type="number" value="79" min="0" style="width:100px;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);padding:8px;">
         <select id="payCurrency"><option>GBP</option><option>EUR</option></select>
         <button class="btn ghost" id="payBtn" type="button"><span class="en">Add record</span><span class="zh">加入記錄</span></button>
@@ -210,7 +210,7 @@
     var v = scoreVals();
     var t = v.reduce(function (a,b) { return a+b; }, 0);
     var band = t >= 75 ? "green" : t >= 55 ? "blue" : t >= 40 ? "yellow" : "red";
-    var name = {green:"Green · full RTO path", blue:"Amber-green · deposit / Flex", yellow:"Flex first", red:"Re-check after 8 weeks"}[band];
+    var name = {green:"Green · full instalment path", blue:"Amber-green · first instalment / Flex", yellow:"Flex first", red:"Re-check after 8 weeks"}[band];
     $("f_preview").innerHTML =
       '<div class="row"><span><b>RideScore</b></span><b style="color:' + (band === "green" ? "#00ba7c" : band === "red" ? "#f4212e" : band === "yellow" ? "#ffd400" : "#1d9bf0") + ';font-size:30px;">' + t + '/100</b></div>' +
       '<div class="row"><span>' + name + '</span></div>' +
@@ -356,7 +356,7 @@
       var email = (session.user && session.user.email) || "";
       $("subMsg").textContent = "Redirecting to secure Stripe checkout... / 正在前往安全 Stripe 付款頁...";
       // Save an intent record before leaving the page.
-      var amt = { starter: 79, pro: 112, flex: 59 }[plan];
+      var amt = { starter: 60, pro: 90, flex: 59 }[plan];
       await zbInsert("rider_payments", {
         plan: plan, amount: amt, currency: "GBP", cycle: "monthly", status: "checkout_started"
       });

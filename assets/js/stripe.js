@@ -4,7 +4,7 @@
    * SETUP (no backend required for client-only Checkout):
    * 1. Stripe Dashboard > Developers > API keys  -> copy the TEST publishable key (pk_test_...)
    * 2. Stripe Dashboard > Product catalog        -> create 3 RECURRING prices (GBP monthly):
-   *      Starter £79/mo, Pro £112/mo, Flex £59/mo  -> copy each price id (price_...)
+   *      Starter £60/mo, Pro £90/mo (24-mo instalments), Flex £59/mo -> copy each price id
    * 3. Replace the placeholders below. NEVER put a secret key (sk_...) here.
    * 4. For live payments, switch publishableKey to pk_live_... and use live price ids.
    * 5. Webhooks / subscription lifecycle need a backend — see CONFIG.md.

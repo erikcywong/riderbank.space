@@ -36,7 +36,7 @@ const ORIGIN = process.env.PUBLIC_ORIGIN; // https://www.riderbank.space
 
 app.use(express.json());
 
-// 1) Create a subscription Checkout Session (secret key stays server-side)
+// 1) Create a instalment Checkout Session (secret key stays server-side)
 app.post("/api/checkout", async (req, res) => {
   try {
     const { plan, email, ownerId } = req.body;
@@ -44,13 +44,13 @@ app.post("/api/checkout", async (req, res) => {
     if (!price) return res.status(400).json({ error: "unknown plan" });
 
     const session = await stripe.checkout.sessions.create({
-      mode: "subscription",
+      mode: "instalment",
       line_items: [{ price, quantity: 1 }],
       customer_email: email || undefined,
       client_reference_id: ownerId || undefined,
       success_url: `${ORIGIN}/dashboard.html?pay=success&session_id={CHECKOUT_SESSION_ID}&plan=${plan}`,
       cancel_url:  `${ORIGIN}/dashboard.html?pay=cancel&plan=${plan}`,
-      subscription_data: { metadata: { ownerId: ownerId || "", plan } },
+      instalment_data: { metadata: { ownerId: ownerId || "", plan } },
       allow_promotion_codes: true
     });
     res.json({ url: session.url, id: session.id });
@@ -75,16 +75,16 @@ app.post("/api/stripe-webhook", express.raw({ type: "application/json" }), async
     case "checkout.session.completed": {
       const s = event.data.object;
       // update rider_payments set status='active',
-      //   stripe_customer_id=s.customer, stripe_subscription_id=s.subscription,
+      //   stripe_customer_id=s.customer, stripe_instalment_id=s.instalment,
       //   stripe_checkout_session_id=s.id where stripe_checkout_session_id=s.id
       break;
     }
-    case "customer.subscription.updated": {
+    case "customer.instalment.updated": {
       const sub = event.data.object;
       // status: active | past_due | canceled -> stripe_status / status
       break;
     }
-    case "customer.subscription.deleted": {
+    case "customer.instalment.deleted": {
       const sub = event.data.object;
       // set status='canceled'
       break;
@@ -114,8 +114,8 @@ PUBLIC_ORIGIN=https://www.riderbank.space
 ## Stripe Dashboard setup
 1. **Developers → Webhooks → Add endpoint**:
    `https://<your-backend>/api/stripe-webhook`
-   Events: `checkout.session.completed`, `customer.subscription.updated`,
-   `customer.subscription.deleted`, `invoice.payment_failed`.
+   Events: `checkout.session.completed`, `customer.instalment.updated`,
+   `customer.instalment.deleted`, `invoice.payment_failed`.
 2. Copy the **signing secret** (`whsec_...`) into `STRIPE_WEBHOOK_SECRET`.
 3. Use `stripe listen --forward-to localhost:3000/api/stripe-webhook` for local testing.
 

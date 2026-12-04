@@ -16,7 +16,7 @@
       <div class="nav-item">
         <span class="nav-label"><span class="en">Riders</span><span class="zh">騎手方案</span></span>
         <div class="dropdown">
-          <a href="plans.html"><span class="en">Ride-to-Own Plans</span><span class="zh">租後購方案</span><span class="dd-sub"><span class="en">24 months, own it at the end</span><span class="zh">24個月期滿擁有</span></span></a>
+          <a href="plans.html"><span class="en">Instalment Plans</span><span class="zh">分期購買方案</span><span class="dd-sub"><span class="en">24 months, yours from day one</span><span class="zh">24 個月，第一天已屬你</span></span></a>
           <a href="earnings.html"><span class="en">Earnings Calculator</span><span class="zh">收入計算器</span><span class="dd-sub"><span class="en">See your real net hourly pay</span><span class="zh">計算真實淨時薪</span></span></a>
           <a href="apply.html"><span class="en">Join &amp; Pre-Check</span><span class="zh">加入及預審</span><span class="dd-sub"><span class="en">2-minute RideScore · UK &amp; EU</span><span class="zh">2 分鐘 RideScore · 英國及歐盟</span></span></a>
           <a href="dashboard.html"><span class="en">My Rider Portal</span><span class="zh">騎手專區</span><span class="dd-sub"><span class="en">Login · saved applications · documents</span><span class="zh">登入 · 申請記錄 · 文件</span></span></a>
@@ -65,7 +65,7 @@
         </tbody>
       </table>
     </div>
-    <div class="note red"><b><span class="en">Important:</span><span class="zh">重要：</span></b> <span class="en">A green RideScore does NOT mean your loan or rent-to-own agreement has been approved. It only means your self-declared profile is provisionally compatible with a plan. Only the relevant licensed financial institution can approve, decline, or set the final terms, and their decision prevails.</span><span class="zh">RideScore 顯示綠燈<b>絕不代表</b>你的貸款或租後購合約已獲得批核。只代表你自報的資料初步符合某方案。只有相關持牌金融機構有權批准、拒絕或訂定最終條款，並以其決定為準。</span></div>
+    <div class="note red"><b><span class="en">Important:</span><span class="zh">重要：</span></b> <span class="en">A green RideScore does NOT mean your loan or instalment-purchase agreement has been approved. It only means your self-declared profile is provisionally compatible with a plan. Only the relevant licensed financial institution can approve, decline, or set the final terms, and their decision prevails.</span><span class="zh">RideScore 顯示綠燈<b>絕不代表</b>你的貸款或分期購買合約已獲得批核。只代表你自報的資料初步符合某方案。只有相關持牌金融機構有權批准、拒絕或訂定最終條款，並以其決定為準。</span></div>
   </section>
 
   <!-- RIDESCORE -->
@@ -214,20 +214,20 @@
     var band, en, zh, planEn, planZh;
     if (total >= 75) {
       band = "green"; planEn = "Starter or Pro — suggested for verification"; planZh = "入門或專業——建議進入核證程序";
-      en = "Strong provisional profile. Your self-declared data is compatible with a full rent-to-own path, subject to local verification and the institution's final decision.";
-      zh = "初步條件良好。你自報的數據符合完整租後購路徑的初步要求，仍須當地核證及機構最終決定。";
+      en = "Strong provisional profile. Your self-declared data is compatible with a full instalment-purchase path, subject to local verification and the institution's final decision.";
+      zh = "初步條件良好。你自報的數據符合完整分期購買路徑的初步要求，仍須當地核證及機構最終決定。";
     } else if (total >= 55) {
-      band = "blue"; planEn = "Starter with £99 deposit (or local equivalent)"; planZh = "入門方案 + £99 按金（或當地同等金額）";
-      en = "Promising, with a refundable deposit or Flex-first route. No approval implied.";
-      zh = "條件不錯，可考慮可退按金或先試彈性租。絕不表示已批核。";
+      band = "blue"; planEn = "Starter with £99 first instalment (or local equivalent)"; planZh = "入門方案 + £99 首期（或當地同等金額）";
+      en = "Promising, with a Flex-rental trial route first. No approval implied.";
+      zh = "條件不錯，可考慮先試彈性租。絕不表示已批核。";
     } else if (total >= 40) {
-      band = "yellow"; planEn = "Flex first — review rent-to-own after 3 on-time months"; planZh = "先彈性租——準時繳費 3 個月後再考慮租後購";
+      band = "yellow"; planEn = "Flex trial first — review instalment purchase after 3 on-time months"; planZh = "先試彈性租——準時供款 3 個月後再考慮分期購買";
       en = "Build a local payment track record first. This is a suggestion, not a decline or an approval.";
       zh = "先建立當地繳費記錄。呢個係建議，唔係拒絕亦唔係批核。";
     } else {
       band = "red"; planEn = "Re-run after 8 weeks of local platform earnings"; planZh = "有 8 週當地平台收入記錄後再測";
-      en = "Not ready yet for a rent-to-own indication. Keep riding and re-check later — this is not a formal decline.";
-      zh = "暫未適合租後購預審。繼續騎，之後再測——呢個唔係正式拒絕。";
+      en = "Not ready yet for an instalment-purchase indication. Keep riding and re-check later — this is not a formal decline.";
+      zh = "暫未適合分期購買預審。繼續騎，之後再測——呢個唔係正式拒絕。";
     }
 
     var barColor = band === "green" ? "#00ba7c" : band === "red" ? "#f4212e" : band === "yellow" ? "#ffd400" : "#1d9bf0";
