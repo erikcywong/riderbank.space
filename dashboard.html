@@ -24,6 +24,7 @@
           <a href="plans.html"><span class="en">Instalment Plans</span><span class="zh">分期購買方案</span></a>
           <a href="earnings.html"><span class="en">Earnings Calculator</span><span class="zh">收入計算器</span></a>
           <a href="apply.html"><span class="en">Join &amp; Pre-Check</span><span class="zh">加入及預審</span></a>
+          <a href="whatsapp-kit.html"><span class="en">WhatsApp Broadcast Kit</span><span class="zh">WhatsApp 群發文案包</span><span class="dd-sub"><span class="en">D0–D7 prewritten messages</span><span class="zh">D0–D7 預寫訊息</span></span></a>
           <a href="dashboard.html"><span class="en">My Rider Portal</span><span class="zh">騎手專區</span></a>
         </div>
       </div>
@@ -83,6 +84,38 @@
       <div id="onbProgress" style="margin:14px 0 8px;"></div>
       <div id="onbList"></div>
       <p class="mut" id="onbMsg" style="font-size:12px;margin-top:8px;"></p>
+    </div>
+
+    <!-- AI COACH -->
+    <div class="card" style="margin-bottom:16px;">
+      <h3><span class="en">AI Coach · generate a lesson</span><span class="zh">AI 教練 · 生成教材</span></h3>
+      <p class="mut" style="font-size:13px;"><span class="en">Turn any lesson into a short WhatsApp message tailored to your city, platform and bike. Draft only — your coach reviews before it is sent.</span><span class="zh">將任何一課變成針對你城市、平台同車種嘅短 WhatsApp 訊息。只係草稿——教練審核後先發出。</span></p>
+      <div class="note warn" style="font-size:12px;"><span class="en">General information only, not legal or financial advice. Do not promise income or "guaranteed approval". A maximum of 8 generations per session keeps the shared AI quota fair.</span><span class="zh">只作一般資訊，並非法律或財務建議。唔好承諾收入或「保證批核」。每個工作階段最多生成 8 次，以公平使用共享 AI 配額。</span></div>
+      <div class="calc" style="grid-template-columns:1fr; margin-top:12px;">
+        <div>
+          <label><span class="en">Lesson</span><span class="zh">課程</span></label>
+          <select id="aiLesson"></select>
+          <label><span class="en">City</span><span class="zh">城市</span></label>
+          <input id="aiCity" type="text" placeholder="London / Manchester / Berlin…">
+          <label><span class="en">Platform</span><span class="zh">平台</span></label>
+          <select id="aiPlatform"><option>Deliveroo</option><option>Uber Eats</option><option>Just Eat</option><option>2+ apps / 多平台</option></select>
+          <label><span class="en">Vehicle</span><span class="zh">車種</span></label>
+          <select id="aiVehicle"><option value="e-bike">E-bike / 電動單車</option><option value="moped">Moped / 電摩</option><option value="undecided">Not sure / 未決定</option></select>
+          <label><span class="en">Language</span><span class="zh">語言</span></label>
+          <select id="aiLang"><option value="zh">繁體中文（粵語）</option><option value="en">English</option></select>
+        </div>
+        <div>
+          <label><span class="en">Generated draft</span><span class="zh">生成草稿</span></label>
+          <div id="aiOut" class="calc-out" style="min-height:120px;white-space:pre-wrap;font-size:13px;"><span class="mut"><span class="en">Your draft will appear here…</span><span class="zh">草稿會喺呢度出現……</span></span></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center;">
+        <button class="btn" id="aiGenBtn" type="button"><span class="en">Generate draft →</span><span class="zh">生成草稿 →</span></button>
+        <button class="btn ghost" id="aiStopBtn" type="button" style="display:none;"><span class="en">Stop</span><span class="zh">停止</span></button>
+        <button class="btn ghost" id="aiCopyBtn" type="button"><span class="en">Copy</span><span class="zh">複製</span></button>
+        <span class="mut" id="aiMeta" style="font-size:12px;"></span>
+      </div>
+      <p class="mut" id="aiMsg" style="font-size:12px;margin-top:8px;"></p>
     </div>
 
     <!-- PRE-CHECK FORM -->
@@ -350,6 +383,89 @@
       $("onbMsg").textContent = zbErr(e);
     }
   }
+
+  // ---- AI COACH (keyless LLM, signed-in only) ----
+  var aiUsed = 0, AI_LIMIT = 8, aiAbort = null, aiModel = null;
+  var aiSystem = [
+    "You write short, practical WhatsApp onboarding messages for new food-delivery riders in the UK/EU.",
+    "Audience: Hong Kong diaspora and other newcomers; plain Cantonese-style Traditional Chinese when language=zh, plain English when language=en.",
+    "STRICT RULES: This is general information only, not legal or financial advice. Never promise income figures or 'guaranteed approval'. Cite only public, well-known rules (UK EAPC 250W/15.5mph; EU 250W/25km/h; moped needs CBT + hire & reward insurance; platforms require 18+). RideScore is a preliminary self-assessment, not a credit decision.",
+    "Keep it under 150 words, friendly, scannable, with 2-4 short bullets and one clear next step. End with: 'Ask your coach if unsure.' Do not invent company policy, prices, or deadlines."
+  ].join(" ");
+
+  (function initAiCoach() {
+    var sel = $("aiLesson");
+    LESSONS.forEach(function (L) {
+      var o = document.createElement("option");
+      o.value = L.day;
+      o.textContent = "D" + L.day + " · " + L.en;
+      sel.appendChild(o);
+    });
+  })();
+
+  async function ensureAiModel() {
+    if (aiModel) return aiModel;
+    var models = await zbModels();
+    var pref = models.find(function (m) { return /hy4flash-free/.test(m.id); })
+      || models.find(function (m) { return m.isDefault && !m.disabled; })
+      || models[0];
+    if (!pref) throw new Error("No AI model available / 暫無可用 AI 模型");
+    aiModel = pref.id;
+    return aiModel;
+  }
+
+  $("aiGenBtn").addEventListener("click", async function () {
+    if (!session) { $("aiMsg").textContent = "Please sign in first / 請先登入"; return; }
+    if (aiUsed >= AI_LIMIT) { $("aiMsg").textContent = "Daily draft limit reached (8). / 已達每日草稿上限（8）。"; return; }
+    var btn = $("aiGenBtn"), out = $("aiOut");
+    btn.disabled = true;
+    $("aiStopBtn").style.display = "inline-block";
+    out.textContent = "";
+    $("aiMsg").textContent = "Generating… / 生成中…";
+    try {
+      var model = await ensureAiModel();
+      var L = LESSONS[+$("aiLesson").value];
+      var city = $("aiCity").value.trim() || (document.documentElement.getAttribute("data-lang") === "zh" ? "（未填城市）" : "(city not specified)");
+      var platform = $("aiPlatform").value;
+      var vehicle = $("aiVehicle").value;
+      var lang = $("aiLang").value;
+      var userPrompt = [
+        "Lesson: D" + L.day + " — " + L.en + ". Key points: " + L.enTip,
+        "City: " + city + ". Platform: " + platform + ". Vehicle: " + vehicle + ".",
+        "Write the message in " + (lang === "zh" ? "plain Traditional Chinese with a Cantonese tone" : "plain English") + ".",
+        "Include the coach shortcut " + (L.wa ? L.wa + " where relevant." : "if useful."),
+        "Suggested reading: " + L.page + L.anchor + "."
+      ].join("\n");
+      aiAbort = new AbortController();
+      var full = await zbLLM({
+        model: model, system: aiSystem,
+        messages: [{ role: "user", content: userPrompt }],
+        signal: aiAbort.signal,
+        onChunk: function (delta, text) { out.textContent = text; }
+      });
+      out.textContent = full;
+      aiUsed++;
+      $("aiMeta").textContent = "model: " + model + " · " + aiUsed + "/" + AI_LIMIT;
+      $("aiMsg").textContent = "Draft ready — review before sending. / 草稿完成——發出前請先審核。";
+    } catch (e) {
+      var code = e && e.error && e.error.code;
+      if (code && code.indexOf("quota_") === 0) $("aiMsg").textContent = "AI quota exhausted — try later. / AI 配額用盡，稍後再試。";
+      else if (code === "gateway_stream_interrupted" && out.textContent) $("aiMsg").textContent = "Stopped early — you can copy the text above. / 已提前停止——可複製上方文字。";
+      else $("aiMsg").textContent = zbErr(e);
+    } finally {
+      btn.disabled = false;
+      $("aiStopBtn").style.display = "none";
+      aiAbort = null;
+    }
+  });
+
+  $("aiStopBtn").addEventListener("click", function () { if (aiAbort) aiAbort.abort(); });
+  $("aiCopyBtn").addEventListener("click", async function () {
+    var text = $("aiOut").textContent.trim();
+    if (!text) { $("aiMsg").textContent = "Nothing to copy yet. / 尚無內容可複製。"; return; }
+    try { await navigator.clipboard.writeText(text); $("aiMsg").textContent = "Copied / 已複製"; }
+    catch (e) { $("aiMsg").textContent = "Copy blocked — select the text manually. / 複製被停用——請手動選取文字。"; }
+  });
 
   async function loadApps() {
     try {

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhatsApp Broadcast Kit — ZEBIKE Rider Onboarding</title>
+<meta name="description" content="D0–D7 pre-written WhatsApp broadcast messages for onboarding new riders. Copy or open a prefilled WhatsApp link.">
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/js/i18n.js"></script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html"><span class="bolt">⚡</span> ZEBIKE</a>
+    <div class="nav-links">
+      <div class="nav-item">
+        <span class="nav-label"><span class="en">Riders</span><span class="zh">騎手方案</span></span>
+        <div class="dropdown">
+          <a href="station.html"><span class="en">Rider Station</span><span class="zh">騎手空間站</span><span class="dd-sub"><span class="en">Community &amp; resources</span><span class="zh">社群與資源</span></span></a>
+          <a href="guide.html"><span class="en">Rider's Handbook</span><span class="zh">騎手入行手冊</span><span class="dd-sub"><span class="en">UK &amp; EU requirements · bike vs moped</span><span class="zh">英歐要求 · 電車 vs 電摩</span></span></a>
+          <a href="plans.html"><span class="en">Instalment Plans</span><span class="zh">分期購買方案</span></a>
+          <a href="earnings.html"><span class="en">Earnings Calculator</span><span class="zh">收入計算器</span></a>
+          <a href="apply.html"><span class="en">Join &amp; Pre-Check</span><span class="zh">加入及預審</span></a>
+          <a href="whatsapp-kit.html" class="on"><span class="en">WhatsApp Broadcast Kit</span><span class="zh">WhatsApp 群發文案包</span><span class="dd-sub"><span class="en">D0–D7 prewritten messages</span><span class="zh">D0–D7 預寫訊息</span></span></a>
+          <a href="dashboard.html"><span class="en">My Rider Portal</span><span class="zh">騎手專區</span></a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-label"><span class="en">How it works</span><span class="zh">營運詳情</span></span>
+        <div class="dropdown">
+          <a href="operations.html"><span class="en">Operations &amp; Support</span><span class="zh">營運與支援</span></a>
+          <a href="business.html"><span class="en">Business Model</span><span class="zh">商業模式</span></a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="contact.html"><span class="en">Contact</span><span class="zh">聯絡我們</span></a></div>
+    </div>
+    <div class="nav-right">
+      <button class="lang-btn" onclick="ZEBIKE_LANG()">繁體中文</button>
+      <a class="btn" href="apply.html"><span class="en">Apply now</span><span class="zh">立即申請</span></a>
+    </div>
+  </div>
+</nav>
+
+<div class="page narrow">
+  <div class="hero" style="padding-top:40px;">
+    <div class="kicker"><span class="en">Coach toolkit · Phase 1 (no API needed)</span><span class="zh">教練工具 · 階段一（毋須 API）</span></div>
+    <h1><span class="en">7-day <span class="hl">broadcast kit</span></span><span class="zh">7 天<span class="hl">群發文案包</span></span></h1>
+    <p class="lead"><span class="en">Pre-written messages for D0–D7. Open the WhatsApp link to prefill the text, or copy it into your Broadcast List. Send one message per day — that's the whole system.</span><span class="zh">D0–D7 預寫訊息。撳 WhatsApp 連結自動填入文字，或複製到廣播名單。每日發一則——成個系統就係咁簡單。</span></p>
+    <div class="note warn" style="font-size:12px;"><span class="en">General information only, not legal or financial advice. Never promise income or "guaranteed approval". Recipients opted in — include "reply STOP to unsubscribe". WhatsApp Broadcast Lists cap at 256 contacts.</span><span class="zh">只作一般資訊，並非法律或財務建議。唔好承諾收入或「保證批核」。收件人須先同意接收——加入「回覆 STOP 退訂」。WhatsApp 廣播名單上限 256 人。</span></div>
+  </div>
+
+  <div id="kit"></div>
+
+  <div class="card" style="margin-top:16px;">
+    <h3><span class="en">How to run this (Phase 1)</span><span class="zh">點樣執行（階段一）</span></h3>
+    <ol style="font-size:14px;line-height:1.9;padding-left:20px;">
+      <li><span class="en">Create a WhatsApp Broadcast List named "New Riders" and add each newcomer (they must have saved your number).</span><span class="zh">開一個 WhatsApp 廣播名單，名叫「新騎手」，加入每位新手（對方須先儲存你嘅號碼）。</span></li>
+      <li><span class="en">Each day, open that day's WhatsApp link here, pick the lesson language, and send to the list.</span><span class="zh">每日喺呢度撳當日嘅 WhatsApp 連結，揀語言，然後發送到名單。</span></li>
+      <li><span class="en">Use the Rider Portal's 7-day card to track who has completed each lesson. Mark done = you sent + they confirmed.</span><span class="zh">用騎手專區嘅 7 天卡追蹤邊個完成咗每課。剔完成 = 你已發出 + 對方確認。</span></li>
+      <li><span class="en">After 2 weeks, review reply rates. If volume is high, consider Meta Cloud API for automated sends (Phase 2).</span><span class="zh">兩星期後睇回覆率。如果量大，先考慮上 Meta Cloud API 自動發送（階段二）。</span></li>
+    </ol>
+    <div class="cta" style="margin-top:14px;"><a class="btn ghost" href="dashboard.html"><span class="en">Open my Rider Portal →</span><span class="zh">去騎手專區 →</span></a></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div>© 2026 ZEBIKE · www.riderbank.space</div>
+    <div><span class="en">General information only. RideScore is not a credit decision.</span><span class="zh">只作一般資訊。RideScore 並非信貸決定。</span></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var WA = "85292202472";
+  var DAYS = [
+    { d: 0, en: "Welcome + 3-step flow", zh: "歡迎 + 三步流程",
+      msg_en: "👋 Welcome to ZEBIKE Riders! Here's the 3-step start:\n1️⃣ Join our group & say hi\n2️⃣ Book a 1-to-1 chat with your coach\n3️⃣ Run your 2-min RideScore pre-check (no credit search)\n👉 https://www.riderbank.space/apply.html\nReply /welcome anytime for this again.",
+      msg_zh: "👋 歡迎加入 ZEBIKE Riders！三步開始：\n1️⃣ 入群自我介紹\n2️⃣ 約教練一對一對話\n3️⃣ 做 2 分鐘 RideScore 預審（唔查征信）\n👉 https://www.riderbank.space/apply.html\n隨時回覆 /welcome 攞返呢個。" },
+    { d: 1, en: "Platform signup + documents", zh: "平台註冊 + 文件準備",
+      msg_en: "📋 Day 1 — get your documents ready:\n• Photo ID / passport\n• Right-to-work share code (GOV.UK)\n• UK bank account\n• 4 weeks of platform records\nFull first-week checklist 👉 https://www.riderbank.space/guide.html#checklist\nReply /checklist for the list.",
+      msg_zh: "📋 第 1 日——預備文件：\n• 證件相／護照\n• 工作權 share code（GOV.UK）\n• 英國銀行帳戶\n• 4 週平台記錄\n完整第一週清單 👉 https://www.riderbank.space/guide.html#checklist\n回覆 /checklist 攞清單。" },
+    { d: 2, en: "Pick your vehicle", zh: "選車：電單車 vs 電摩",
+      msg_en: "🚲 Day 2 — e-bike or moped?\n• E-bike: fastest to start, no licence/tax, legal limit 250W / 15.5mph\n• Moped: for longer suburban runs, needs CBT + hire & reward insurance\nMost newcomers start on an e-bike. Full comparison 👉 https://www.riderbank.space/guide.html#decision\nNot sure? Ask your coach.",
+      msg_zh: "🚲 第 2 日——揀電單車定電摩？\n• 電動單車：最快開工，無牌無稅，合法上限 250W / 15.5mph\n• 電摩：適合郊區長途，要 CBT + 送餐專用保險\n多數新手由電單車起步。完整對照 👉 https://www.riderbank.space/guide.html#decision\n未決定？問教練。" },
+    { d: 3, en: "Insurance & the law", zh: "保險與法規",
+      msg_en: "🛡️ Day 3 — stay legal:\n• E-bike (EAPC): 250W, 15.5mph cut-off, 14+; no compulsory motor insurance\n• Moped: provisional licence + one-day CBT (~£225) + hire & reward insurance\n• Platforms require 18+\nPlain-English rules 👉 https://www.riderbank.space/guide.html#eapc\nReply /score for RideScore help.",
+      msg_zh: "🛡️ 第 3 日——守法要點：\n• 電動單車（EAPC）：250W、15.5mph 切斷、14+；無強制機動車保險\n• 電摩：臨時牌 + 一日 CBT（約 £225）+ 送餐專用保險\n• 平台要求 18+\n白話版法規 👉 https://www.riderbank.space/guide.html#eapc\n回覆 /score 攞 RideScore 說明。" },
+    { d: 4, en: "Real earnings, honestly", zh: "真實收入，誠實計算",
+      msg_en: "💷 Day 4 — judge the job by ACTIVE hours, not online hours. Waiting time is unpaid.\nTry the calculator 👉 https://www.riderbank.space/earnings.html\nKeep 20–30% aside for tax — you're self-employed. Figures are public research ranges, not a promise.",
+      msg_zh: "💷 第 4 日——用「活躍時數」計份工，唔係上線時數。等單時間唔計錢。\n試下計算器 👉 https://www.riderbank.space/earnings.html\n你是自僱，預留 20–30% 報稅。數字為公開調研區間，並非承諾。" },
+    { d: 5, en: "Order strategy", zh: "接單策略",
+      msg_en: "📍 Day 5 — work smarter:\n• Mon: check weekly hot zones\n• Fri/Sat evening: peak demand\n• Multi-app can cut idle time\n• Never chase the 'minimum wage' trap — unpaid waiting adds up\nOur weekly rhythm 👉 https://www.riderbank.space/station.html",
+      msg_zh: "📍 第 5 日——聰明接單：\n• 週一：睇本週熱區\n• 週五／六晚：高峰需求\n• 多平台可減少等單\n• 唔好跌落「最低時薪」陷阱——等單時間唔計錢\n我哋嘅每週節奏 👉 https://www.riderbank.space/station.html" },
+    { d: 6, en: "Safety, tax & the trap", zh: "安全、報稅同陷阱",
+      msg_en: "⚠️ Day 6 — protect yourself:\n• You're self-employed: track mileage & expenses, keep receipts\n• Insurance: public liability + theft/accident (optional PLI pack)\n• Beware bogus self-employment rules\nLegal & tax basics 👉 https://www.riderbank.space/guide.html#tax\nReply /verify for Open Banking demo.",
+      msg_zh: "⚠️ 第 6 日——保護自己：\n• 你是自僱：記錄里程同開支，收好單據\n• 保險：公眾責任 + 失竊／意外（可選 PLI 包）\n• 留意假自僱規則\n法律同報稅基礎 👉 https://www.riderbank.space/guide.html#tax\n回覆 /verify 攞 Open Banking 示範。" },
+    { d: 7, en: "First order + referral", zh: "首單 + 轉介",
+      msg_en: "🎉 Day 7 — you're ready! Ride your first order, then refer a friend:\n• £30 when they reach month 2\n• £50 when they complete the purchase\nReferral rules 👉 https://www.riderbank.space/station.html\nReply /referral for your points balance. Welcome aboard!",
+      msg_zh: "🎉 第 7 日——你準備好！完成第一單，之後推介朋友：\n• 對方到第 2 個月：£30\n• 對方完成購買：£50\n轉介規則 👉 https://www.riderbank.space/station.html\n回覆 /referral 查積分。歡迎加入！" }
+  ];
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]; }); }
+
+  function render() {
+    var isZh = document.documentElement.getAttribute("data-lang") === "zh";
+    var h = "";
+    DAYS.forEach(function (L) {
+      var msg = isZh ? L.msg_zh : L.msg_en;
+      var title = isZh ? L.zh : L.en;
+      h += '<div class="card" style="margin-bottom:14px;">' +
+        '<h3>D' + L.d + ' · ' + esc(title) + '</h3>' +
+        '<div class="calc-out" style="white-space:pre-wrap;font-size:13px;line-height:1.7;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px;">' + esc(msg) + '</div>' +
+        '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">' +
+          '<button class="btn ghost" type="button" data-copy="' + L.d + '" style="padding:8px 14px;font-size:13px;">' +
+            '<span class="en">Copy</span><span class="zh">複製</span></button>' +
+          '<a class="btn" style="padding:8px 14px;font-size:13px;" href="https://wa.me/' + WA + '?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">' +
+            '<span class="en">Open in WhatsApp →</span><span class="zh">用 WhatsApp 開啟 →</span></a>' +
+        '</div></div>';
+    });
+    document.getElementById("kit").innerHTML = h;
+    document.querySelectorAll("button[data-copy]").forEach(function (b) {
+      b.addEventListener("click", async function () {
+        var L = DAYS[+b.dataset.copy];
+        var isZh = document.documentElement.getAttribute("data-lang") === "zh";
+        var text = isZh ? L.msg_zh : L.msg_en;
+        var original = b.innerHTML;
+        try { await navigator.clipboard.writeText(text); b.textContent = isZh ? "✓ 已複製" : "✓ Copied"; }
+        catch (e) { b.textContent = isZh ? "請手動選取" : "Select manually"; }
+        setTimeout(function () { b.innerHTML = original; }, 1800);
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", render);
+  document.addEventListener("langchange", render);
+})();
+</script>
+</body>
+</html>

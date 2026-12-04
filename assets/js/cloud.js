@@ -122,4 +122,38 @@
     if (r.error) throw r.error;
     return r.data;
   };
+
+  // LLM — keyless model calls via the app's own cloud channel.
+  // Available model catalogue; prefer a free/cheap model for high-volume coaching.
+  window.zbModels = async function () {
+    var cloud = await zbReady();
+    var res = await cloud.llm.models.list();
+    var list = Array.isArray(res) ? res : (res && (res.data || res.models)) || [];
+    return list.filter(function (m) { return m && m.enabled !== false && m.disabled !== true; });
+  };
+
+  // Stream a one-shot completion and return the full text.
+  // opts: { system, messages:[{role,content}], model, temperature, onChunk, signal }
+  window.zbLLM = async function (opts) {
+    var cloud = await zbReady();
+    opts = opts || {};
+    var system = opts.system || "You are a helpful assistant. Be concise and helpful.";
+    var messages = [{ role: "system", content: system }].concat(opts.messages || []);
+    var params = {
+      model: opts.model || "hy4flash-free",
+      messages: messages,
+      stream: true
+    };
+    if (typeof opts.temperature === "number") params.temperature = opts.temperature;
+    if (opts.signal) params.signal = opts.signal;
+    var text = "";
+    for await (var chunk of cloud.llm.chat.completions.create(params)) {
+      var delta = chunk && chunk.choices && chunk.choices[0] && chunk.choices[0].delta;
+      if (delta && delta.content) {
+        text += delta.content;
+        if (typeof opts.onChunk === "function") opts.onChunk(delta.content, text);
+      }
+    }
+    return text;
+  };
 })();

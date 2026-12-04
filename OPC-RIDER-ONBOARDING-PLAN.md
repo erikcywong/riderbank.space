@@ -154,4 +154,19 @@
 4. **Phase 1 跑通**：WhatsApp Business App + 7 天内容人工群发，观察 2 周数据。
 5. **再决定 Phase 2**：是否申请 Meta 商业验证上 Cloud API。
 
-> **2026-12-04 更新**：第 1 项（融合点 A）已执行并 push —— 新增 `rider_onboarding` 表（8 列 + owner-only RLS），`dashboard.html` 加 D0–D7 进度卡（进度条、完成勾选、教材深链、WhatsApp 教练捷径、语言切换重渲染），`guide.html` 补 #fit/#eapc/#cbt/#eu/#tax/#checklist 锚点，`cloud.js` 加 `zbUpdate`。第 2–5 项待后续迭代。
+> **2026-12-04 更新（全部执行完毕并 push）**：
+> - 第 1 项 ✅：`rider_onboarding` 表（owner-only RLS）+ `dashboard.html` D0–D7 进度卡 + `guide.html` 六个深链锚点 + `cloud.js` 的 `zbUpdate`。
+> - 第 2 项 ✅：`station.html` 新增「新騎手 7 天入行課程」表，与 dashboard D0–D7 逐课对齐（教材深链 + WhatsApp 教练捷径），周节奏保留。
+> - 第 3 项 ✅：验证 WorkBuddy Cloud LLM 接口可用（模型目录含免费 `hy4flash-free`，x0.00 credits）；`cloud.js` 加 `zbModels()` / `zbLLM()`（stream、AbortController、必带 system message）；`dashboard.html` 加「AI 教練」卡——按城市/平台/车种/语言生成 WhatsApp 教材草稿，仅登录后可用（防 keyless 通道被公开滥用），前端限 8 次/会话，system prompt 内嵌合规红线（不承诺收入/不保证批核/只引公开规则）。
+> - 第 4 项 ✅（工具就绪，待人工执行）：`whatsapp-kit.html` —— D0–D7 预写双语群发文案，一键复制 / wa.me 预填深链，含 opt-in、STOP 退订、256 人广播上限提示。Erik 用 WhatsApp Business App 人工群发即可跑 Phase 1，无需任何凭证。
+> - 第 5 项 ⏸（待数据决策）：是否上 Meta Cloud API。判断标准见下。
+
+## 9. Phase 2 决策标准（Meta Cloud API）
+
+跑 Phase 1 两周后，用以下任一条件触发升级；否则维持人工：
+- **量**：同时在跟踪的新骑手 > 256 人（广播名单上限）或每周群发耗时 > 3 小时。
+- **质**：回复率 > 40% 且 D0–D7 完成率 > 50%，证明课程有效、值得自动化。
+- **成本**：AI 教练草稿被采用率 > 60%，个性化内容确有转化价值。
+- **合规前提**：已办 Meta 商业验证（Business Verification）+ WhatsApp 模板消息审批；每条模板含「回复 STOP 退订」。
+
+未满足前不上 Cloud API——避免为未验证的流程付工程与审批成本。
