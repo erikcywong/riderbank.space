@@ -75,6 +75,17 @@
     return (r.data || [])[0] || null;
   };
 
+  window.zbUpdate = async function (table, id, patch) {
+    var cloud = await zbReady();
+    var s = await zbSession();
+    if (!s) throw new Error("SIGN_IN_REQUIRED");
+    var r = await cloud.database.from(table).update(patch).eq("id", id).select();
+    if (r.error) throw r.error;
+    var rows = Array.isArray(r.data) ? r.data : [];
+    if (rows.length === 0) throw new Error("PERMISSION_DENIED");
+    return rows[0];
+  };
+
   window.zbSelect = async function (table, cols) {
     var cloud = await zbReady();
     var s = await zbSession();

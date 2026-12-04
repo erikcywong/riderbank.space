@@ -76,6 +76,15 @@
       <p class="mut" id="who"></p>
     </div>
 
+    <!-- 7-DAY ONBOARDING -->
+    <div class="card" style="margin-bottom:16px;">
+      <h3><span class="en">My 7-day onboarding</span><span class="zh">我的 7 天入行課程</span></h3>
+      <p class="mut" style="font-size:13px;"><span class="en">Eight short lessons, from zero to your first order. Tick each one as you finish — message the shortcut to your coach if you need help.</span><span class="zh">八節短課程，由零到第一單。完成一節就剔一節——有問題用 WhatsApp 捷徑搵教練。</span></p>
+      <div id="onbProgress" style="margin:14px 0 8px;"></div>
+      <div id="onbList"></div>
+      <p class="mut" id="onbMsg" style="font-size:12px;margin-top:8px;"></p>
+    </div>
+
     <!-- PRE-CHECK FORM -->
     <div class="card" style="margin-bottom:16px;">
       <h3><span class="en">Save a RideScore pre-check</span><span class="zh">保存 RideScore 預審</span></h3>
@@ -252,7 +261,7 @@
     $("portal").style.display = "block";
     $("outBtn").style.display = "inline-block";
     $("who").textContent = (session.user && (session.user.name || session.user.phone || session.user.email)) || "Signed in / 已登入";
-    await Promise.all([loadApps(), loadDocs(), loadPays(), loadCredit()]);
+    await Promise.all([loadOnboarding(), loadApps(), loadDocs(), loadPays(), loadCredit()]);
   }
 
   function rowsHtml(cols, rows, emptyText) {
@@ -260,6 +269,86 @@
     var h = '<div class="tbl-wrap"><table><thead><tr>' + cols.map(function (c) { return '<th>' + c + '</th>'; }).join("") + '</tr></thead><tbody>';
     rows.forEach(function (r) { h += '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join("") + '</tr>'; });
     return h + '</tbody></table></div>';
+  }
+
+  // ---- 7-DAY ONBOARDING CURRICULUM ----
+  var WA = "85292202472";
+  var LESSONS = [
+    { day: 0, en: "Welcome + 3-step flow", zh: "歡迎 + 三步流程", wa: "/welcome", page: "station.html", anchor: "", enLink: "Rider Station", zhLink: "騎手空間站", enTip: "Join the group, book a 1-to-1 chat, run your RideScore.", zhTip: "入群、約一對一對話、做 RideScore 預審。" },
+    { day: 1, en: "Platform signup + documents", zh: "平台註冊 + 文件準備", wa: "/checklist", page: "guide.html", anchor: "#checklist", enLink: "First-week checklist", zhLink: "第一週清單", enTip: "Photo ID, share code, bank account, 4 weeks of records.", zhTip: "證件相、share code、銀行帳戶、4 週平台記錄。" },
+    { day: 2, en: "Pick your vehicle: e-bike vs moped", zh: "選車：電單車 vs 電摩", wa: "", page: "guide.html", anchor: "#decision", enLink: "Decision matrix", zhLink: "決策對照表", enTip: "Compare licence, insurance, cost. Most start on an e-bike.", zhTip: "比較牌照、保險、成本。多數人由電單車起步。" },
+    { day: 3, en: "Insurance & the law (EAPC / CBT)", zh: "保險與法規（EAPC / CBT）", wa: "/score", page: "guide.html", anchor: "#eapc", enLink: "Rules explained", zhLink: "法規白話版", enTip: "250W/15.5mph EAPC rule; moped needs CBT + hire & reward.", zhTip: "250W/15.5mph EAPC 規則；電摩要 CBT + 送餐保險。" },
+    { day: 4, en: "Real earnings, honestly", zh: "真實收入，誠實計算", wa: "", page: "earnings.html", anchor: "", enLink: "Earnings calculator", zhLink: "收入計算器", enTip: "Use active hours, not online hours. Keep 20–30% for tax.", zhTip: "用活躍時數計，唔係上線時數。預留 20–30% 報稅。" },
+    { day: 5, en: "Order strategy: hot zones & peaks", zh: "接單策略：熱區同高峰", wa: "", page: "station.html", anchor: "", enLink: "Weekly rhythm", zhLink: "每週節奏", enTip: "Mon hot zones, Fri peak, multi-app. Never chase the minimum-wage trap.", zhTip: "週一熱區、週五高峰、多平台。唔好跌落最低時薪陷阱。" },
+    { day: 6, en: "Safety, tax & the bogus-self-employed trap", zh: "安全、報稅同假自僱陷阱", wa: "/verify", page: "guide.html", anchor: "#tax", enLink: "Legal & tax", zhLink: "法律同報稅", enTip: "Self-employed status, expenses, insurance — read the red lines.", zhTip: "自僱身份、開支、保險——睇清楚紅線。" },
+    { day: 7, en: "First order + referral", zh: "首單 + 轉介", wa: "/referral", page: "station.html", anchor: "", enLink: "Refer & earn", zhLink: "轉介賺取", enTip: "Ride your first order, then refer a friend: £30 + £50.", zhTip: "完成首單，之後推介朋友：£30 + £50。" }
+  ];
+
+  async function loadOnboarding() {
+    try {
+      var rows = await zbSelect("rider_onboarding", "id, lesson_day, topic, status, wa_command, guide_anchor, completed_at");
+      var doneMap = {};
+      rows.forEach(function (r) { if (r.status === "done") doneMap[r.lesson_day] = r; });
+      var doneCount = LESSONS.filter(function (L) { return doneMap[L.day]; }).length;
+      var pct = Math.round(doneCount / LESSONS.length * 100);
+      $("onbProgress").innerHTML =
+        '<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">' +
+          '<b><span class="en">Progress</span><span class="zh">進度</span> · ' + doneCount + ' / ' + LESSONS.length + '</b><span>' + pct + '%</span>' +
+        '</div>' +
+        '<div style="height:8px;background:var(--border);border-radius:6px;overflow:hidden;">' +
+          '<div style="height:100%;width:' + pct + '%;background:#1d9bf0;transition:width .3s;"></div>' +
+        '</div>';
+      var isZh = document.documentElement.getAttribute("data-lang") === "zh";
+      var h = '<div class="tbl-wrap"><table><thead><tr>' +
+        '<th>Day</th><th><span class="en">Lesson</span><span class="zh">課程</span></th>' +
+        '<th><span class="en">Material</span><span class="zh">教材</span></th>' +
+        '<th><span class="en">Coach</span><span class="zh">教練</span></th>' +
+        '<th><span class="en">Status</span><span class="zh">狀態</span></th></tr></thead><tbody>';
+      LESSONS.forEach(function (L) {
+        var done = !!doneMap[L.day];
+        var topic = isZh ? L.zh : L.en;
+        var linkText = isZh ? L.zhLink : L.enLink;
+        var tip = isZh ? L.zhTip : L.enTip;
+        var coach = L.wa
+          ? '<a href="https://wa.me/' + WA + '?text=' + encodeURIComponent(L.wa) + '" target="_blank" rel="noopener">' + L.wa + '</a>'
+          : '<span class="mut">—</span>';
+        h += '<tr>' +
+          '<td><b>D' + L.day + '</b></td>' +
+          '<td><b>' + topic + '</b><br><span class="mut" style="font-size:12px;">' + tip + '</span></td>' +
+          '<td><a href="' + L.page + L.anchor + '" target="_blank" rel="noopener">' + linkText + ' ↗</a></td>' +
+          '<td>' + coach + '</td>' +
+          '<td><button type="button" class="btn ' + (done ? "" : "ghost") + '" data-day="' + L.day + '" data-done="' + (done ? "1" : "0") + '" style="padding:6px 10px;font-size:12px;">' +
+            (done ? '<span class="en">✓ Done</span><span class="zh">✓ 完成</span>' : '<span class="en">Mark done</span><span class="zh">標記完成</span>') +
+          '</button></td>' +
+        '</tr>';
+      });
+      h += '</tbody></table></div>';
+      $("onbList").innerHTML = h;
+      $("onbList").querySelectorAll("button[data-day]").forEach(function (btn) {
+        btn.addEventListener("click", function () { toggleLesson(+btn.dataset.day, btn.dataset.done === "1"); });
+      });
+    } catch (e) {
+      $("onbList").innerHTML = '<p class="neg">' + zbErr(e) + '</p>';
+    }
+  }
+
+  async function toggleLesson(day, isDone) {
+    try {
+      var L = LESSONS[day];
+      if (isDone) {
+        $("onbMsg").textContent = "Already marked done. / 已標記完成。";
+        return;
+      }
+      var rec = await zbInsert("rider_onboarding", {
+        lesson_day: day, topic: (document.documentElement.getAttribute("data-lang") === "zh" ? L.zh : L.en),
+        wa_command: L.wa || null, guide_anchor: L.page + L.anchor,
+        status: "done", completed_at: new Date().toISOString()
+      });
+      $("onbMsg").textContent = "Lesson D" + day + " done. Keep going! / 第 D" + day + " 堂完成，繼續努力！";
+      await loadOnboarding();
+    } catch (e) {
+      $("onbMsg").textContent = zbErr(e);
+    }
   }
 
   async function loadApps() {
@@ -422,6 +511,11 @@
       session = await zbSession();
       if (session) await enterPortal();
     } catch (e) { msg(zbErr(e)); }
+  });
+
+  // Re-render the JS-built onboarding card when language toggles.
+  document.addEventListener("langchange", function () {
+    if (session && $("portal").style.display === "block") loadOnboarding();
   });
 })();
 </script>
