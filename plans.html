@@ -128,7 +128,7 @@
     <div class="grid g3">
       <div class="card">
         <h3><span class="en">After month 6</span><span class="zh">第 6 個月後</span></h3>
-        <p class="mut"><span class="en">Buy out any time from month 6. Remaining ownership fees discounted <b>25%</b> — e.g. Starter buyout at month 12 costs ≈ £990.</span><span class="zh">第 6 個月起任何時間可買斷。餘下費用 <b>75 折</b>——例如入門方案第 12 個月買斷約 £990。</span></p>
+        <p class="mut"><span class="en">Buy out any time from month 6. <b>Buyout price = months remaining × monthly fee × 75%</b> — e.g. Starter at month 12: 12 × £79 × 75% = <b>£711</b>, total paid £1,659 vs £1,896 (saves £237).</span><span class="zh">第 6 個月起任何時間可買斷。<b>買斷價 = 餘下期數 × 月供 × 75%</b>——例如入門方案第 12 個月：12 × £79 × 75% = <b>£711</b>，累計總支出 £1,659（較供完 24 期省 £237）。</span></p>
       </div>
       <div class="card">
         <h3><span class="en">Why buy out early?</span><span class="zh">點解要提早買斷？</span></h3>
@@ -138,6 +138,23 @@
         <h3><span class="en">Flex → RTO switch</span><span class="zh">彈性租 → 租後購</span></h3>
         <p class="mut"><span class="en">Started on Flex and now riding full-time? Switch to Starter or Pro within 6 months and we credit up to 3 months of Flex rent.</span><span class="zh">由彈性租轉為全職？6 個月內轉入門或專業方案，最多 3 個月 Flex 租金可抵扣。</span></p>
       </div>
+    </div>
+    <div class="card" style="margin-top:14px;">
+      <h3><span class="en">EOO formula &amp; worked examples</span><span class="zh">買斷公式及示例</span></h3>
+      <p class="mut" style="font-size:13px;"><b><span class="en">Buyout price = months remaining × monthly fee × 75%</span><span class="zh">買斷價 = 餘下期數 × 月供 × 75%</span></b><br><span class="en">Payments already made are not refunded or discounted — the 25% waiver applies to future instalments only.</span><span class="zh">已供期數不作退回或折扣——25% 減免只適用於餘下期數。</span></p>
+      <div class="tbl-wrap"><table>
+        <thead><tr>
+          <th><span class="en">Buyout month</span><span class="zh">買斷月份</span></th>
+          <th><span class="en">Starter: remaining → buyout</span><span class="zh">入門：餘款 → 買斷價</span></th>
+          <th><span class="en">Pro: remaining → buyout</span><span class="zh">專業：餘款 → 買斷價</span></th>
+        </tr></thead>
+        <tbody>
+          <tr><td>6</td><td>18 × £79 = £1,422 → <b>£1,067</b></td><td>18 × £112 = £2,016 → <b>£1,512</b></td></tr>
+          <tr><td>12</td><td>12 × £79 = £948 → <b>£711</b></td><td>12 × £112 = £1,344 → <b>£1,008</b></td></tr>
+          <tr><td>18</td><td>6 × £79 = £474 → <b>£356</b></td><td>6 × £112 = £672 → <b>£504</b></td></tr>
+        </tbody>
+      </table></div>
+      <p class="mut" style="font-size:12px;"><span class="en">Notes: buyout price rounded to the nearest £; overdue fees (if any) settled separately; £99 deposit refunded on transfer; months 1–5 not eligible (risk period). Total paid at an early buyout still exceeds the bike's £1,299 retail price — that gap is the cost of no-credit-check instalments plus servicing, and the EOO waiver reduces it by 25% of the remaining fees.</span><span class="zh">註：買斷價四捨五入至整數英鎊；逾期費用（如有）另計；£99 按金於過戶時退回；第 1–5 個月不適用（風控期）。提前買斷的累計總支出仍會高於車價 £1,299——差額是免信用審查分期及保養服務的成本，買斷選項以免除餘下供款 25% 去降低它。</span></p>
     </div>
   </section>
 
@@ -176,6 +193,8 @@
           <option value="london"><span class="en">London</span><span class="zh">倫敦</span></option>
           <option value="other"><span class="en">Manchester / Birmingham / other</span><span class="zh">曼徹斯特 / 伯明翰 / 其他</span></option>
         </select>
+        <label><span class="en">EOO buyout month (6–23)</span><span class="zh">買斷月份（6–23）</span></label>
+        <input type="number" id="eooMonth" min="6" max="23" value="12" style="width:100px;">
       </div>
       <div class="card calc-out" id="out">
         <!-- filled by JS -->
@@ -231,9 +250,19 @@
     rows += '<div class="row"><span><span class="en">Take-home monthly</span><span class="zh">每月到手</span></span><b>' + fmt(afterTax) + '</b></div>';
     rows += '<div class="row"><span><span class="en">Ownership at month 24?</span><span class="zh">第 24 個月有業權？</span></span>' + (p.own ? '<b class="pos">Yes</b>' : '<b class="neg">No</b>') + '</div>';
     if (p.own && p.months) rows += '<div class="row"><span><span class="en">Total paid over 24 months</span><span class="zh">24 個月總支出</span></span><b>' + fmt(total24) + '</b></div>';
+    if (p.own && p.months) {
+      var eooM = +document.getElementById("eooMonth").value;
+      if (eooM >= 6 && eooM < p.months) {
+        var rem = (p.months - eooM) * p.pay;
+        var bo = Math.round(rem * 0.75);
+        var totalPaid = eooM * p.pay + bo;
+        rows += '<div class="row"><span><span class="en">EOO buyout at month ' + eooM + ' (remaining ' + (p.months - eooM) + ' × ' + fmt(p.pay) + ' × 75%)</span><span class="zh">第 ' + eooM + ' 個月買斷（餘 ' + (p.months - eooM) + ' 期 × ' + fmt(p.pay) + ' × 75%）</span></span><b>' + fmt(bo) + '</b></div>';
+        rows += '<div class="row"><span><span class="en">Total paid if you buy out then</span><span class="zh">屆時買斷的累計總支出</span></span><b>' + fmt(totalPaid) + '</b> <span class="pos"><span class="en">saves ' + fmt(total24 - totalPaid) + '</span><span class="zh">省 ' + fmt(total24 - totalPaid) + '</span></span></div>';
+      }
+    }
     document.getElementById("out").innerHTML = rows;
   }
-  ["plan", "hours", "rate", "city"].forEach(function (id) {
+  ["plan", "hours", "rate", "city", "eooMonth"].forEach(function (id) {
     var el = document.getElementById(id);
     el.addEventListener("input", calc); el.addEventListener("change", calc);
   });
