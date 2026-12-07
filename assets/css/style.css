@@ -284,3 +284,32 @@ ul.clean li::before { content: "▸"; position: absolute; left: 6px; color: var(
 }
 .pill b { color: var(--text); }
 .chart-box { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; height: 380px; }
+
+/* ---------- language dropdown (zebike.space style) ---------- */
+.lang-switch { position: relative; }
+.lang-btn { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border: 1px solid var(--border); border-radius: 9999px; background: var(--bg-panel); color: var(--text); font-size: 13px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.lang-btn:hover, .lang-btn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+.lang-globe { font-size: 14px; line-height: 1; }
+.lang-btn .caret { font-size: 7px; color: var(--muted); }
+.lang-menu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 120; min-width: 210px; padding: 6px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-panel); box-shadow: 0 12px 36px rgba(0,0,0,.7); display: none; }
+.lang-menu.open { display: block; }
+.lang-option { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 14px; padding: 9px 12px; border: 0; border-radius: 9px; background: transparent; color: var(--text); text-align: left; cursor: pointer; }
+.lang-option:hover { background: var(--bg-hover); }
+.lang-option.active { background: var(--accent-dim); color: var(--accent); }
+.lang-native { font-size: 13px; font-weight: 700; }
+.lang-english { font-size: 11px; color: var(--muted); }
+.lang-option.active .lang-english { color: var(--accent); }
+
+/* ---------- floating WhatsApp contact ---------- */
+.wa-fab {
+  position: fixed; right: 22px; bottom: 22px; z-index: 110;
+  display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25D366; color: #fff;
+  box-shadow: 0 6px 22px rgba(0,0,0,.55);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.wa-fab:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 10px 28px rgba(37,211,102,.35); text-decoration: none; }
+.wa-fab svg { width: 30px; height: 30px; fill: #fff; }
+.wa-fab .wa-badge { position: absolute; top: -3px; right: -3px; width: 14px; height: 14px; border-radius: 50%; background: var(--down); border: 2px solid #000; }
+@media (max-width: 600px) { .wa-fab { right: 14px; bottom: 14px; width: 50px; height: 50px; } }

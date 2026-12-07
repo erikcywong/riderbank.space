@@ -118,3 +118,10 @@ stays consistent across providers and markets.
 - `apply.html` WhatsApp deep link: `wa.me/447936423002`
 - `contact.html` phone: `+44 7936 423002`
 - DNS at registrar: A `@` ×4 → 185.199.108–111.153; CNAME `www` → erikcywong.github.io
+
+## Language switcher & WhatsApp contact (2026-12-07)
+- Nav dropdown: EN / Nederlands / Deutsch / Español / 简体中文 — same UX as zebike.space
+- Engine: `assets/js/i18n.js` (dictionary-driven, localStorage `riderbank_language_v1`)
+- Dictionaries: `assets/js/i18n_{nl,de,es}.json` (697 strings each); ZH uses legacy `.en`/`.zh` span pairs
+- Floating WhatsApp button: all pages, wa.me/447936423002 with pre-filled greeting
+- To add a language: add to LANGS in i18n.js + generate `assets/js/i18n_<code>.json`
