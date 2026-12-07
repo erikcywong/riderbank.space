@@ -115,6 +115,6 @@ stays consistent across providers and markets.
 ---
 
 ## 4. Outstanding placeholders (from earlier phases)
-- `apply.html` WhatsApp deep link: `wa.me/447XXXXXXXXX`
-- `contact.html` phone: `+44 7XXX XXXXXX`
+- `apply.html` WhatsApp deep link: `wa.me/447936423002`
+- `contact.html` phone: `+44 7936 423002`
 - DNS at registrar: A `@` ×4 → 185.199.108–111.153; CNAME `www` → erikcywong.github.io
